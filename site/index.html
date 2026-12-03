@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bilgi Savaşı · Soruları bil, 81 ili fethet!</title>
+<meta name="description" content="Türkiye haritasında geçen bilgi ve strateji oyunu. Soruları bil, illeri fethet, arkadaşınla kapış, memleketin için yarış. Ücretsiz, tarayıcıda hemen oyna.">
+<link rel="icon" href="img/icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bilgi Savaşı · Soruları bil, 81 ili fethet!">
+<meta property="og:description" content="Türkiye haritasında bilgi ve strateji oyunu. Arkadaşınla kapış, memleketin için yarış. Ücretsiz, tarayıcıda hemen oyna.">
+<meta property="og:image" content="https://crmedya19-source.github.io/81ilapp/site/img/og.png">
+<meta property="og:url" content="https://crmedya19-source.github.io/81ilapp/site/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Bilgi Savaşı · Soruları bil, 81 ili fethet!">
+<meta name="twitter:description" content="Türkiye haritasında bilgi ve strateji oyunu. Ücretsiz, tarayıcıda hemen oyna.">
+<meta name="twitter:image" content="https://crmedya19-source.github.io/81ilapp/site/img/og.png">
+<meta name="theme-color" content="#0b1220">
+<style>
+@font-face{font-family:Inter;font-weight:500;src:url(img/inter-Medium.woff) format('woff');font-display:swap}
+@font-face{font-family:Inter;font-weight:600;src:url(img/inter-SemiBold.woff) format('woff');font-display:swap}
+@font-face{font-family:Inter;font-weight:700;src:url(img/inter-Bold.woff) format('woff');font-display:swap}
+@font-face{font-family:Inter;font-weight:800;src:url(img/inter-ExtraBold.woff) format('woff');font-display:swap}
+:root{--bg:#0b1220;--bg2:#111a2e;--card:#16213a;--line:#26324d;--txt:#e7ecf5;--mut:#9aa6bd;--y:#facc15;--yd:#1c1917;--g:#22c55e;--b:#3b82f6;--o:#f59e0b;--r:#ef4444}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(11,18,32,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.06)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px}
+.brand img{width:36px;height:36px;border-radius:9px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;border-radius:999px;padding:14px 26px;font-size:17px;transition:transform .15s,box-shadow .15s,background .15s;cursor:pointer;border:0}
+.btn:active{transform:scale(.97)}
+.btn-y{background:var(--y);color:var(--yd);box-shadow:0 8px 28px rgba(250,204,21,.28)}
+.btn-y:hover{box-shadow:0 10px 36px rgba(250,204,21,.42);transform:translateY(-1px)}
+.btn-ghost{background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--txt)}
+.btn-ghost:hover{background:rgba(255,255,255,.1)}
+.btn-sm{padding:9px 18px;font-size:15px}
+/* hero */
+.hero{position:relative;padding:72px 0 40px;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:-20% -10% auto auto;width:720px;height:720px;background:radial-gradient(circle,rgba(250,204,21,.16),transparent 62%);pointer-events:none}
+.hero:after{content:"";position:absolute;left:-200px;top:120px;width:600px;height:600px;background:radial-gradient(circle,rgba(59,130,246,.18),transparent 62%);pointer-events:none}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.tag{display:inline-flex;align-items:center;gap:8px;background:rgba(250,204,21,.12);color:var(--y);border:1px solid rgba(250,204,21,.3);font-weight:700;font-size:14px;padding:6px 14px;border-radius:999px;margin-bottom:20px}
+.tag i{width:8px;height:8px;border-radius:50%;background:var(--y);box-shadow:0 0 0 0 rgba(250,204,21,.7);animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(250,204,21,0)}100%{box-shadow:0 0 0 0 rgba(250,204,21,0)}}
+h1{font-size:clamp(42px,6.4vw,74px);line-height:1.03;font-weight:800;letter-spacing:-.025em}
+h1 span{color:var(--y)}
+.lead{font-size:clamp(17px,2vw,20px);color:var(--mut);margin:22px 0 32px;max-width:520px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.play{display:inline-flex;align-items:center;gap:10px;padding:10px 18px;border-radius:14px;border:1px solid var(--line);background:#000;opacity:.85}
+.play svg{width:24px;height:24px}
+.play small{display:block;font-size:11px;color:var(--mut);line-height:1.1}
+.play b{display:block;font-size:16px;line-height:1.15}
+.stats{display:flex;gap:28px;margin-top:36px;flex-wrap:wrap}
+.stats div b{display:block;font-size:28px;font-weight:800}
+.stats div span{color:var(--mut);font-size:14px}
+/* phone */
+.phone{position:relative;width:min(300px,78vw);aspect-ratio:9/16;margin:0 auto;border-radius:42px;padding:10px;background:#0e131f;border:2px solid #2d3650;box-shadow:0 40px 80px rgba(0,0,0,.55),0 0 0 8px rgba(255,255,255,.02)}
+.phone img{width:100%;height:100%;object-fit:cover;border-radius:32px}
+.float{position:absolute;background:rgba(22,33,58,.92);border:1px solid var(--line);backdrop-filter:blur(8px);border-radius:16px;padding:10px 14px;font-weight:700;font-size:14px;display:flex;align-items:center;gap:8px;box-shadow:0 12px 30px rgba(0,0,0,.4);animation:bob 4s ease-in-out infinite;white-space:nowrap}
+.float em{font-style:normal;font-size:20px}
+.f1{left:-56px;top:16%}.f2{right:-48px;top:44%;animation-delay:-1.3s}.f3{left:-36px;bottom:12%;animation-delay:-2.6s}
+@keyframes bob{50%{transform:translateY(-10px)}}
+/* sections */
+section{padding:84px 0}
+.eyebrow{color:var(--y);font-weight:800;font-size:14px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px}
+h2{font-size:clamp(32px,4.4vw,48px);line-height:1.08;font-weight:800;letter-spacing:-.02em}
+.sub{color:var(--mut);font-size:18px;margin-top:14px;max-width:620px}
+.center{text-align:center}.center .sub{margin-left:auto;margin-right:auto}
+/* quiz */
+.quiz{background:linear-gradient(180deg,var(--bg2),var(--bg))}
+.qcard{max-width:620px;margin:40px auto 0;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:30px;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.qcat{display:inline-block;background:#ea580c;color:#fff;font-weight:700;font-size:13px;padding:5px 12px;border-radius:999px;margin-bottom:14px}
+.qq{font-size:clamp(22px,3vw,28px);font-weight:800;line-height:1.25;margin-bottom:22px}
+.opts{display:grid;gap:12px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:#1e293b;border:2px solid #334155;color:var(--txt);font:inherit;font-weight:700;font-size:18px;padding:14px 16px;border-radius:16px;cursor:pointer;transition:background .15s,border-color .15s,transform .15s}
+.opt:hover:not(:disabled){border-color:#64748b;transform:translateX(3px)}
+.opt b{flex:0 0 34px;height:34px;border-radius:50%;background:#475569;display:grid;place-items:center;font-size:15px}
+.opt.ok{background:#15803d;border-color:#86efac}
+.opt.no{background:#7f1d1d;border-color:#fca5a5}
+.opt:disabled{cursor:default}
+.opt:disabled:not(.ok):not(.no){opacity:.55}
+.qres{display:none;margin-top:20px;padding:18px;border-radius:16px;background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.35)}
+.qres.show{display:block;animation:in .35s ease}
+.qres h4{font-size:19px;margin-bottom:4px}
+.qres p{color:#cbd5e1}
+.qres .btn{margin-top:14px}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:22px;display:flex;flex-direction:column}
+.step .n{width:40px;height:40px;border-radius:12px;background:var(--y);color:var(--yd);display:grid;place-items:center;font-weight:800;font-size:19px;margin-bottom:14px}
+.step h3{font-size:22px;margin-bottom:6px}
+.step p{color:var(--mut);font-size:16px;margin-bottom:18px}
+.shot{margin-top:auto;border-radius:18px;overflow:hidden;border:1px solid var(--line);aspect-ratio:4/5}
+.shot img{width:100%;height:100%;object-fit:cover}
+/* features */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;transition:transform .2s,border-color .2s}
+.feat:hover{transform:translateY(-4px);border-color:#3b4a6b}
+.feat .ic{font-size:30px;width:56px;height:56px;border-radius:16px;display:grid;place-items:center;margin-bottom:14px}
+.feat h3{font-size:19px;margin-bottom:6px}
+.feat p{color:var(--mut);font-size:15.5px}
+/* lig */
+.lig .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:center}
+.list{margin-top:26px;display:grid;gap:14px}
+.list div{display:flex;gap:14px;align-items:flex-start;font-size:17px}
+.list div span{flex:0 0 30px;height:30px;border-radius:50%;background:rgba(250,204,21,.15);color:var(--y);display:grid;place-items:center;font-weight:800;font-size:15px}
+.list div p{color:#cbd5e1}
+.list div p b{color:var(--txt)}
+/* cta */
+.cta{padding:90px 0 100px}
+.ctabox{position:relative;overflow:hidden;border-radius:36px;padding:60px 30px;text-align:center;background:linear-gradient(135deg,#1e3a8a,#1e1b4b 55%,#3b0764)}
+.ctabox:before{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;background:radial-gradient(circle,rgba(250,204,21,.28),transparent 65%)}
+.ctabox>*{position:relative}
+.ctabox img.logo{width:96px;height:96px;border-radius:24px;margin:0 auto 22px;box-shadow:0 16px 40px rgba(0,0,0,.4)}
+.ctabox .ctas{justify-content:center;margin-top:30px}
+.social{display:flex;justify-content:center;gap:12px;margin-top:26px;flex-wrap:wrap}
+.social a{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);font-weight:600;font-size:15px}
+.social a:hover{background:rgba(255,255,255,.14)}
+.social svg{width:18px;height:18px;fill:currentColor}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mut);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{margin-left:18px}footer a:hover{color:var(--txt)}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.reveal.on{opacity:1;transform:none}
+@media (max-width:900px){
+ .hero{padding-top:44px}
+ .hero .wrap,.lig .wrap{grid-template-columns:1fr;gap:48px}
+ .hero .txt{text-align:center}.lead{margin-left:auto;margin-right:auto}.ctas,.stats{justify-content:center}.tag{margin-left:auto;margin-right:auto}
+ .steps,.grid{grid-template-columns:1fr 1fr}
+ .lig .phone{order:2}
+ section{padding:64px 0}
+}
+@media (max-width:620px){
+ .steps,.grid{grid-template-columns:1fr}
+ .f1{left:-14px}.f2{right:-14px}.f3{left:-8px}
+ .float{font-size:12.5px;padding:8px 11px}
+ .qcard{padding:22px}
+ nav .btn-sm span{display:none}
+ footer .wrap{flex-direction:column}footer a{margin:0 18px 0 0}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+ <a class="brand" href="#"><img src="img/icon.png" alt="">Bilgi Savaşı</a>
+ <a class="btn btn-y btn-sm" href="../">▶ <span>Hemen </span>oyna</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+ <div class="txt">
+  <div class="tag"><i></i>Yakında Google Play'de</div>
+  <h1>Soruları bil,<br><span>81 ili fethet!</span></h1>
+  <p class="lead">Türkiye haritasında geçen bilgi ve strateji oyunu. Rakibinin iline saldır, soruyu bil, haritayı kendi rengine boya. Arkadaşınla kapış, memleketin için yarış.</p>
+  <div class="ctas">
+   <a class="btn btn-y" href="../">▶ Tarayıcıda hemen oyna</a>
+   <div class="play" title="Çok yakında">
+    <svg viewBox="0 0 24 24"><path fill="#34d399" d="M3.6 1.8 13.4 12 3.6 22.2c-.4-.2-.6-.7-.6-1.2V3c0-.5.2-1 .6-1.2z"/><path fill="#60a5fa" d="M16.8 8.6 13.4 12 3.6 1.8c.2-.1.6-.1.9.1z"/><path fill="#f87171" d="M16.8 15.4 4.5 22.1c-.3.2-.7.2-.9.1L13.4 12z"/><path fill="#facc15" d="m20.4 10.6-3.6-2-3.4 3.4 3.4 3.4 3.6-2c.9-.6.9-2.2 0-2.8z"/></svg>
+    <div><small>ÇOK YAKINDA</small><b>Google Play</b></div>
+   </div>
+  </div>
+  <div class="stats">
+   <div><b>81</b><span>il</span></div>
+   <div><b>Yüzlerce</b><span>soru</span></div>
+   <div><b>Ücretsiz</b><span>oyna</span></div>
+  </div>
+ </div>
+ <div style="position:relative">
+  <div class="phone"><img src="img/harita.webp" alt="Bilgi Savaşı harita ekranı"></div>
+  <div class="float f1"><em>⚔️</em>Saldır: Afyonkarahisar</div>
+  <div class="float f2"><em>✅</em>Doğru! İl senin</div>
+  <div class="float f3"><em>🏆</em>Memleket Ligi</div>
+ </div>
+</div></header>
+
+<section class="quiz" id="dene"><div class="wrap center">
+ <div class="eyebrow reveal">Hadi bir dene</div>
+ <h2 class="reveal">Sen bilir misin?</h2>
+ <p class="sub reveal">Oyundaki sorulardan biri. Bakalım ilk seferde bilebilecek misin?</p>
+ <div class="qcard reveal" style="text-align:left">
+  <span class="qcat">COĞRAFYA</span>
+  <div class="qq">Dünyanın en büyük çölü hangisidir?</div>
+  <div class="opts" id="opts">
+   <button class="opt" data-k="0"><b>A</b>Sahra</button>
+   <button class="opt" data-k="1"><b>B</b>Gobi</button>
+   <button class="opt" data-k="2"><b>C</b>Antarktika</button>
+   <button class="opt" data-k="3"><b>D</b>Arabistan</button>
+  </div>
+  <div class="qres" id="qres">
+   <h4 id="qh"></h4>
+   <p>Çöl, sıcaklığa göre değil yağışa göre tanımlanır. Yılda çok az yağış alan Antarktika bu yüzden dünyanın en büyük çölüdür. Sahra ise en büyük sıcak çöl.</p>
+   <a class="btn btn-y btn-sm" href="../">Daha fazlası oyunda ▶</a>
+  </div>
+ </div>
+</div></section>
+
+<section id="nasil"><div class="wrap center">
+ <div class="eyebrow reveal">Nasıl oynanır?</div>
+ <h2 class="reveal">3 adımda haritayı fethet</h2>
+ <div class="steps" style="text-align:left">
+  <div class="step reveal"><div class="n">1</div><h3>İl seç, saldır</h3><p>Sıra sende olunca sınırındaki bir düşman ilini seç ve saldırıya geç.</p><div class="shot"><img src="img/harita.webp" alt="" style="object-position:50% 40%"></div></div>
+  <div class="step reveal"><div class="n">2</div><h3>Rakibinle kapış</h3><p>Saldırdığın ilin sahibiyle düello başlar. Kim daha iyi bilecek?</p><div class="shot"><img src="img/vs.webp" alt=""></div></div>
+  <div class="step reveal"><div class="n">3</div><h3>Soruyu bil, ili al</h3><p>Doğru cevabı veren kazanır. Kazanırsan il artık senin rengin!</p><div class="shot"><img src="img/soru.webp" alt="" style="object-position:50% 30%"></div></div>
+ </div>
+</div></section>
+
+<section style="background:var(--bg2)"><div class="wrap center">
+ <div class="eyebrow reveal">Özellikler</div>
+ <h2 class="reveal">Tek başına da, kalabalık da eğlenceli</h2>
+ <div class="grid" style="text-align:left">
+  <div class="feat reveal"><div class="ic" style="background:rgba(59,130,246,.15)">👥</div><h3>Arkadaşınla oyna</h3><p>Oda kur, kodu paylaş, arkadaşlarınla aynı haritada kapış.</p></div>
+  <div class="feat reveal"><div class="ic" style="background:rgba(245,158,11,.15)">🏆</div><h3>Memleket Ligi</h3><p>Her doğru cevabın iline puan kazandırır. Haftanın şampiyonu senin ilin olsun.</p></div>
+  <div class="feat reveal"><div class="ic" style="background:rgba(34,197,94,.15)">🗺️</div><h3>Günün Haritası</h3><p>Her gün herkes aynı başlangıçla oynar. Sonucunu paylaş, kim daha iyi?</p></div>
+  <div class="feat reveal"><div class="ic" style="background:rgba(139,92,246,.15)">⚔️</div><h3>Meydan oku</h3><p>10 soruyu çöz, linki arkadaşına at. Bakalım senden iyi mi?</p></div>
+  <div class="feat reveal"><div class="ic" style="background:rgba(236,72,153,.15)">🕵️</div><h3>Gizli görev</h3><p>Her maçta sana özel gizli bir görev var. Tamamlarsan bonus puan!</p></div>
+  <div class="feat reveal"><div class="ic" style="background:rgba(250,204,21,.15)">🃏</div><h3>Jokerler</h3><p>Yarı yarıya, +10 saniye ya da pas. Zor soruda kurtarıcın.</p></div>
+ </div>
+</div></section>
+
+<section class="lig"><div class="wrap">
+ <div class="phone reveal"><img src="img/lig.webp" alt="Memleket Ligi ekranı"></div>
+ <div>
+  <div class="eyebrow reveal">Memleket Ligi</div>
+  <h2 class="reveal">81 il yarışıyor.<br>Senin ilin kaçıncı?</h2>
+  <div class="list">
+   <div class="reveal"><span>1</span><p><b>Memleketini seç.</b> Kazandığın puanlar iline yazılır.</p></div>
+   <div class="reveal"><span>2</span><p><b>Günün Memleket Sınavı:</b> Her gün 10 soru, herkese aynı, tek hak.</p></div>
+   <div class="reveal"><span>3</span><p><b>Hemşerini çağır.</b> Toplam ve ortalama sıralamasıyla küçük iller de şampiyon olabilir.</p></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="cta"><div class="wrap">
+ <div class="ctabox reveal">
+  <img class="logo" src="img/icon.png" alt="Bilgi Savaşı">
+  <h2>Haritayı kim fethedecek?</h2>
+  <p class="sub" style="margin:14px auto 0;color:#c7d2fe">Ücretsiz, kayıt gerektirmeden tarayıcında hemen oyna. Android uygulaması çok yakında Google Play'de.</p>
+  <div class="ctas"><a class="btn btn-y" href="../">▶ Hemen oyna</a><a class="btn btn-ghost" href="#dene">Bir soru dene</a></div>
+  <div class="social">
+   <a href="https://www.instagram.com/bilgisavasi/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 4.9a4.9 4.9 0 1 0 0 9.8 4.9 4.9 0 0 0 0-9.8zm0 8.1a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zm5.1-9.4a1.2 1.2 0 1 0 0 2.3 1.2 1.2 0 0 0 0-2.3z"/></svg>Instagram</a>
+   <a href="https://www.tiktok.com/@crmedya" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M16.6 2h-3.3v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.2a6.2 6.2 0 1 0 5.3 6.2V8.6a7.9 7.9 0 0 0 4.6 1.5V6.8a4.6 4.6 0 0 1-4.6-4.8z"/></svg>TikTok</a>
+  </div>
+ </div>
+</div></section>
+
+<footer><div class="wrap">
+ <span>© 2026 Bilgi Savaşı</span>
+ <span><a href="../privacy.html">Gizlilik Politikası</a><a href="../veri-silme.html">Veri Silme</a></span>
+</div></footer>
+
+<script>
+(function(){
+ var C=2,opts=document.querySelectorAll('.opt'),res=document.getElementById('qres'),h=document.getElementById('qh');
+ opts.forEach(function(b){b.addEventListener('click',function(){
+  var k=+b.dataset.k;
+  opts.forEach(function(o){o.disabled=true;if(+o.dataset.k===C)o.classList.add('ok')});
+  if(k!==C)b.classList.add('no');
+  h.textContent=k===C?'🎉 Doğru! Az kişi bunu biliyor.':'😅 Yanlış! Doğru cevap: Antarktika';
+  res.classList.add('show');
+ })});
+ var els=document.querySelectorAll('.reveal');
+ if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('on')});return}
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.12});
+ els.forEach(function(e){io.observe(e)});
+})();
+</script>
+</body>
+</html>

@@ -318,6 +318,7 @@ button.pill{border:0;color:inherit;font:inherit}
   <div id="resA"></div>
   <div class="sec" id="secDay">Bugün</div>
   <div class="card dly" id="dCard"></div>
+  <div class="card dly" id="tCard"></div>
   <div class="row slim champc" id="chC" hidden></div>
   <button class="frrow" id="bFr" hidden><span class="fi">👥</span><span class="ft"><b>Arkadaşlar</b><small id="frS">Arkadaş ekle, odaya çağır</small></span><span class="fav" id="frAv"></span><span class="fg">›</span></button>
   <div class="sec">Modlar</div>
@@ -1053,7 +1054,60 @@ var TT=null;function toast(t){var e=$("toast");e.textContent=t;e.classList.add("
 function goHome(){if(G&&!G.over&&!G.client)gClear();G=null;ME=0;RNG=Math.random;$("bubL").innerHTML="";$("bnr").classList.remove("on");$("toast").classList.remove("on");show("home");renderHome()}
 function renderHome(){setTimeout(function(){try{frHome()}catch(e){}},0);setTimeout(function(){try{heroMap();unlRender()}catch(e){}},0);var l=lvOf(P.xp),b=lvBase(l),n=lvBase(l+1);$("hLv").textContent=l;$("hLv").title=myAv();$("hTitle").textContent=title(l);$("hXp").textContent=fmt(P.xp-b)+" / "+fmt(n-b)+" XP";
   $("hBar").style.width=((P.xp-b)/(n-b)*100)+"%";$("hJk").textContent=P.jk;$("hStreak").textContent=P.dayStreak;
-  segSet("sDiff",SET.diff);segSet("sLen",SET.len);renderDaily();optTxt();$("adS").textContent="+1 joker · bugün "+Math.max(0,adDayLeft())+" hak kaldı";$("ligS").innerHTML=P.mem==null?"Memleketini seç, iline puan kazandır":lqDone()?"Bugünün sınavı: "+P.lq.s+"/100 ✓":"<b style='color:var(--acc)'>📝 Bugünün 10 sorusu hazır</b>";var S=P.sefer||{},n=Object.keys(S).length;$("sfP").textContent=n?"· "+Math.min(n,8)+"/8 bölge":""}
+  segSet("sDiff",SET.diff);segSet("sLen",SET.len);renderDaily();try{renderTrap()}catch(e){}optTxt();$("adS").textContent="+1 joker · bugün "+Math.max(0,adDayLeft())+" hak kaldı";$("ligS").innerHTML=P.mem==null?"Memleketini seç, iline puan kazandır":lqDone()?"Bugünün sınavı: "+P.lq.s+"/100 ✓":"<b style='color:var(--acc)'>📝 Bugünün 10 sorusu hazır</b>";var S=P.sefer||{},n=Object.keys(S).length;$("sfP").textContent=n?"· "+Math.min(n,8)+"/8 bölge":""}
+/* ---------- günün tuzak sorusu ---------- */
+var TRAP=[
+["Avustralya'nın başkenti neresidir?","Canberra","Sidney","Melbourne","Brisbane","En büyük şehir Sidney, ama başkent Canberra'dır."],
+["Brezilya'nın başkenti neresidir?","Brasília","Rio de Janeiro","São Paulo","Salvador","Başkent 1960'tan beri Brasília'dır; Rio eski başkenttir."],
+["Kanada'nın başkenti neresidir?","Ottawa","Toronto","Montreal","Vancouver","Toronto en kalabalık şehir, başkent ise Ottawa."],
+["İsviçre'nin başkenti neresidir?","Bern","Zürih","Cenevre","Basel","Zürih en büyük şehir; federal hükümet Bern'de bulunur."],
+["Yeni Zelanda'nın başkenti neresidir?","Wellington","Auckland","Christchurch","Queenstown","Auckland en kalabalık şehir, başkent Wellington'dır."],
+["Yüz Yıl Savaşları gerçekte kaç yıl sürmüştür?","116","100","99","87","1337'de başlayıp 1453'te bitti: toplam 116 yıl."],
+["1 kg pamuk mu, 1 kg demir mi daha ağırdır?","İkisi de aynı","Demir","Pamuk","Hesaplanamaz","İkisi de 1 kg; sadece hacimleri farklı."],
+["Sıfır (0) sayısı için hangisi doğrudur?","Çift sayıdır","Tek sayıdır","Ne tek ne çift","Asal sayıdır","0, 2'ye tam bölünür; bu yüzden çift sayıdır."],
+["En küçük asal sayı hangisidir?","2","1","0","3","1 asal değildir; 2 ise tek çift asal sayıdır."],
+["Güneş Sistemi'nin en sıcak gezegeni hangisidir?","Venüs","Merkür","Mars","Jüpiter","Güneş'e en yakın Merkür'dür ama kalın atmosferi yüzünden en sıcak gezegen Venüs'tür."],
+["Dünyanın en büyük çölü hangisidir?","Antarktika","Sahra","Gobi","Arabistan","Çöl, az yağış alan yerdir; Antarktika dünyanın en büyük çölüdür."],
+["Dünyanın en kalabalık ülkesi 2023'ten beri hangisidir?","Hindistan","Çin","ABD","Endonezya","Birleşmiş Milletler'e göre 2023'te Hindistan, Çin'i geçti."],
+["Londra'daki ünlü saat kulesinin resmî adı nedir?","Elizabeth Kulesi","Big Ben Kulesi","Westminster Kulesi","Victoria Kulesi","Big Ben aslında içindeki büyük çandır; kule 2012'den beri Elizabeth Kulesi adını taşır."],
+["Kristof Kolomb'un yolculuğunu hangi krallık destekledi?","İspanya","İtalya","Portekiz","İngiltere","Kolomb İtalyan'dı ama seferi İspanyol krallığı finanse etti."],
+["Yetişkin bir insanın vücudunda kaç kemik vardır?","206","300","180","250","Bebekler yaklaşık 300 kemikle doğar, bazıları kaynaşarak 206'ya iner."],
+["İnsan vücudunun en büyük organı hangisidir?","Deri","Karaciğer","Akciğer","Bağırsak","Deri hem en büyük hem de vücudu saran organdır."],
+["Ses en hızlı hangi ortamda yayılır?","Çelik","Hava","Su","Boşluk","Ses katılarda en hızlı, havada en yavaş yayılır; boşlukta hiç yayılmaz."],
+["Örümcek hangi gruba girer?","Araknit","Böcek","Sürüngen","Kabuklu","Örümceklerin 8 bacağı vardır; böcekler gibi 6 bacaklı değildir."],
+["Balina hangi canlı grubundandır?","Memeli","Balık","Sürüngen","Kabuklu","Balinalar sütle besler ve akciğerle soluk alır; memelidir."],
+["Yarasa hangi canlı grubundandır?","Memeli","Kuş","Sürüngen","Böcek","Uçabilen tek memeli yarasadır."],
+["Dünyanın en yüksek şelalesi hangisidir?","Angel Şelalesi","Niagara Şelalesi","Victoria Şelalesi","Iguazu Şelalesi","Venezuela'daki Angel Şelalesi yaklaşık 979 m yüksekliktedir."],
+["Mısır'daki piramitlerin en büyüğü hangisidir?","Keops","Kefren","Mikerinos","Sakkara","Giza'daki Keops (Khufu) Piramidi en büyüğüdür."],
+["Türkiye'nin yüzölçümü en büyük ili hangisidir?","Konya","İstanbul","Ankara","Sivas","İstanbul nüfusta birincidir ama yüzölçümünde Konya birinci sıradadır."],
+["Türkiye'nin en büyük gölü hangisidir?","Van Gölü","Tuz Gölü","Beyşehir Gölü","Eğirdir Gölü","Tuz Gölü ikinci büyüktür; birinci Van Gölü'dür."],
+["Kızılırmak hangi denize dökülür?","Karadeniz","Akdeniz","Ege Denizi","Marmara Denizi","Türkiye'nin en uzun nehri Kızılırmak, Samsun yakınında Karadeniz'e ulaşır."],
+["Çanakkale Boğazı hangi iki denizi birleştirir?","Ege ve Marmara","Karadeniz ve Marmara","Akdeniz ve Ege","Karadeniz ve Ege","Karadeniz ile Marmara'yı İstanbul Boğazı birleştirir."],
+["İstiklal Marşı'nın bestecisi kimdir?","Osman Zeki Üngör","Mehmet Akif Ersoy","Ali Rıfat Çağatay","Cemal Reşit Rey","Mehmet Akif şairidir; bugünkü beste Osman Zeki Üngör'e aittir."],
+["Efes Antik Kenti hangi ilimizdedir?","İzmir","Aydın","Muğla","Denizli","Efes, İzmir'in Selçuk ilçesindedir."],
+["Sümela Manastırı hangi ilimizdedir?","Trabzon","Rize","Giresun","Gümüşhane","Sümela, Trabzon'un Maçka ilçesindedir."],
+["Göbeklitepe hangi ilimizdedir?","Şanlıurfa","Mardin","Gaziantep","Diyarbakır","Yaklaşık 12 bin yıllık Göbeklitepe, Şanlıurfa'dadır."],
+["Mustafa Kemal Atatürk hangi şehirde doğdu?","Selanik","Ankara","İstanbul","Manastır","Atatürk 1881'de Selanik'te doğdu."],
+["Gümüşün kimyasal simgesi hangisidir?","Ag","Au","Si","Gu","Au altın, Ag gümüş demektir."],
+["Mary Shelley'nin romanında Frankenstein kimdir?","Canavarı yaratan bilim insanı","Canavarın kendisi","Canavarın avcısı","Bir köy doktoru","Canavarın adı yoktur; Frankenstein onu yaratan Victor'dur."],
+["Türkiye'nin en yüksek dağı hangisidir?","Ağrı Dağı","Erciyes","Kaçkar","Uludağ","Ağrı Dağı yaklaşık 5137 m ile birinci sıradadır."],
+["Nasreddin Hoca'nın yaşadığı kabul edilen ilçe neresidir?","Akşehir","Sivrihisar","Eskişehir","Aksaray","Hoca'nın türbesi Konya'nın Akşehir ilçesindedir."],
+["Kırkpınar yağlı güreşleri hangi ilimizde yapılır?","Edirne","Kırklareli","Tekirdağ","Çanakkale","Kırkpınar, Edirne'de her yıl yapılır."]
+];
+function trapOps(i){var q=TRAP[i],a=[q[1],q[2],q[3],q[4]],r=mulberry(daySeed()+7);for(var k=a.length-1;k>0;k--){var j=Math.floor(r()*(k+1)),t=a[k];a[k]=a[j];a[j]=t}return a}
+function trapIdx(){return (dayNo()+TRAP.length*50)%TRAP.length}
+function trapDone(){return P.trap&&P.trap.d===today()}
+function renderTrap(){var e=$("tCard");if(!e)return;var i=trapIdx(),q=TRAP[i],hd="<h4>🪤 Günün Tuzak Sorusu</h4>";
+  if(trapDone()){var t=P.trap;e.innerHTML=hd+"<div style='margin-top:6px'><b>"+(t.ok?"✅ Tuzağa düşmedin! +25 XP":"❌ Tuzağa düştün")+"</b></div><div class='mut' style='font-size:12px;margin-top:4px'>Yeni soru "+untilTxt()+" sonra</div><div class='act'><button class='btn y' id='tSh' style='flex:1'>📤 Arkadaşını tuzağa düşür</button><button class='btn' id='tSee' style='flex:1'>Cevaba bak</button></div>";
+    $("tSh").onclick=function(){share("🪤 Bilgi Savaşı · Günün Tuzak Sorusu #"+dayNo()+"\n"+(t.ok?"Tuzağa düşmedim ✅":"Tuzağa düştüm ❌")+"\nSoru: "+q[0]+"\nSen bilir misin? 🇹🇷")};
+    $("tSee").onclick=function(){trapModal(i,t.pk)};return}
+  e.innerHTML=hd+"<div class='mut' style='font-size:12px'>Çoğu kişi yanlış bilir · günde 1 hak · doğruysa +25 XP</div><div class='act'><button class='btn y' id='tGo' style='flex:1'>▶ Soruyu gör</button></div>";
+  $("tGo").onclick=function(){trapModal(i,null)}}
+function trapModal(i,shown){var q=TRAP[i],ops=trapOps(i),done=shown!=null||trapDone();
+  function paint(pk){modal("<b>🪤 Günün Tuzak Sorusu #"+dayNo()+"</b><h3 style='margin:8px 0 12px;font-size:18px'>"+esc(q[0])+"</h3><div id='tO'>"+ops.map(function(o,k){var st="width:100%;margin-top:8px;text-align:left;padding:14px";if(pk!=null){if(o===q[1])st+=";background:#16a34a";else if(o===pk)st+=";background:#dc2626";else st+=";opacity:.5"}return "<button class='btn' data-k='"+k+"' style='"+st+"'>"+esc(o)+"</button>"}).join("")+"</div>"+(pk!=null?"<div class='mut' style='margin-top:12px;font-size:14px'>💡 "+esc(q[5])+"</div><div class='act'><button class='btn' id='tX'>Kapat</button></div>":""));
+    if(pk!=null){$("tX").onclick=function(){close("mOv")};return}
+    $("tO").onclick=function(e){var b=e.target.closest("[data-k]");if(!b||trapDone())return;var o=ops[+b.dataset.k],ok=o===q[1];P.trap={d:today(),ok:ok?1:0,pk:o};if(ok){P.xp+=25;SND.ok();vib(30);try{CF.burst(60,["#facc15","#22c55e"])}catch(x){}}else{SND.bad();vib(80)}saveP();try{qev("play")}catch(x){}try{renderHome()}catch(x){}paint(o)}}
+  paint(done?(shown!=null?shown:P.trap.pk):null)}
 function renderDaily(){var e=$("dCard"),st=P.dStreak&&(P.dLast===today()||(function(){var y=new Date();y.setDate(y.getDate()-1);return P.dLast===y.getFullYear()+"-"+(y.getMonth()+1)+"-"+y.getDate()})())?P.dStreak:0;
   var hd="<h4>🗺️ Günün Haritası #"+dayNo()+"</h4><div class='mut' style='font-size:12px'>"+dayTxt()+" · herkes aynı başlangıçla oynar · tek hak"+(st?" · 🔥 "+st+" gün":"")+"</div>";
   if(!dailyDone()){e.innerHTML=hd+"<div class='act'><button class='btn y' id='dPlay' style='flex:1'>▶ Günün haritasını oyna</button></div>";$("dPlay").onclick=function(){dayTick();newGame("daily")};return}
@@ -1309,7 +1363,7 @@ function unlRender(){var l=lvOf(P.xp);P.unl=P.unl||{};var news=[];
   if(P.unlInit==null){P.unlInit=1;UNL.forEach(function(u){if(l>=u.lv||(u.id==="bLig"&&P.mem!=null)||(u.id==="bMq"&&(P.mq||[]).length)||(u.id==="bSefer"&&P.sefer))P.unl[u.id]=1});saveP()}
   UNL.forEach(function(u){var b=$(u.id);if(!b)return;var ok=l>=u.lv||P.unl[u.id];if(ok&&!P.unl[u.id]){P.unl[u.id]=1;news.push(u.nm)}
     b.classList.toggle("lock",!ok);var k=b.querySelector(".lk");if(!ok&&!k){k=document.createElement("span");k.className="lk";b.appendChild(k)}if(k){k.textContent=ok?"":"🔒 Seviye "+u.lv;k.hidden=ok}});
-  var dOk=P.games>=1||P.daily||lvOf(P.xp)>=2;$("dCard").hidden=!dOk;$("secDay").hidden=!dOk&&$("chC").hidden;
+  var dOk=P.games>=1||P.daily||lvOf(P.xp)>=2;$("dCard").hidden=!dOk;if($("tCard"))$("tCard").hidden=!dOk;$("secDay").hidden=!dOk&&$("chC").hidden;
   if(news.length){saveP();setTimeout(function(){banner("🔓 Yeni mod açıldı!",news.join(" · "));CF.burst(90,["#facc15","#22c55e","#3b82f6"])},600)}}
 function unlGuard(id,fn){return function(){var u=UNL.filter(function(x){return x.id===id})[0];if(u&&!isUnl(u)){vib(30);toast("🔒 "+u.nm+" seviye "+u.lv+"'te açılır · şu an seviye "+lvOf(P.xp));return}return fn.apply(this,arguments)}}
 function heroMap(){var e=$("heroMap");if(!e||e.firstChild)return;var pal=["#3b82f6","#ef4444","#22c55e","#f59e0b","#a855f7","#06b6d4","#ec4899"],rg=Object.keys(REGN);

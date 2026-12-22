@@ -118,3 +118,12 @@ jobs:
           name: 81il-playstore-aab
           path: android/app/build/outputs/bundle/release/app-release.aab
           if-no-files-found: ignore
+      - name: AAB'yi direkt indirme linkine koy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          F=android/app/build/outputs/bundle/release/app-release.aab
+          if [ ! -f "$F" ]; then echo "AAB yok, atlanıyor"; exit 0; fi
+          cp "$F" 81il-playstore.aab
+          gh release delete son-aab -y --cleanup-tag || true
+          gh release create son-aab 81il-playstore.aab -t "Play Store AAB (1.0.${{ github.run_number }})" -n "Play Console kapalı teste yüklemek için 81il-playstore.aab dosyasını indir." --prerelease

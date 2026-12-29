@@ -2,30 +2,32 @@
 
 ## Main store listing (English – United Kingdom)
 - **App name (30):** Knowledge War UK
-- **Short description (80):** Trivia meets strategy: answer questions to conquer the map of England.
+- **Short description (80):** Answer UK trivia to conquer the map of England.
 - **Category:** Game → Trivia   |   **Tags:** Trivia, Strategy, Educational
 - **Full description:**
 
-Know it. Attack. Conquer England!
+Know it. Attack. Conquer England.
 
-Knowledge War UK mixes a quiz with a strategy map game. Pick your capital on the map of England's 36 counties and regions, then fight three rivals by answering questions.
+Knowledge War UK is a quiz game played on a map of England. Pick a capital, then take over neighbouring counties by answering questions better than your rivals.
 
-HOW IT WORKS
-• Choose a capital – it has 3 castles.
-• Attack a neighbouring region. You and the defender get the same question.
-• You know it and they don't: the region is yours. You both know it: the defender holds. Break a capital's castles to take all its land.
-• Hold the most regions when the rounds end and you win.
+HOW TO PLAY
+• Choose your capital. It has 3 castles.
+• Attack a neighbouring county. You and the defender get the same question.
+• You know it and they don't: the county is yours.
+• You both know it: the defender holds.
+• Break all the castles of a capital to take its land.
+• Own the most counties at the end to win.
 
-FEATURES
-• Hundreds of English-language questions: history, geography, science, arts and literature, sport, music, food and pop culture
-• 36-region map of England
+WHAT YOU GET
+• Hundreds of questions on history, geography, science, arts, sport, music, food and pop culture
+• A map of 36 English counties and regions
 • Jokers: 50/50, extra time and skip
-• Alliances, betrayals and secret missions against smart bots
-• Map of the Day – the same start for everyone
-• Daily quests, badges, levels, avatars and reward boxes
-• Works offline. No sign-in, no ads, no tracking.
+• Smart computer rivals, alliances and secret missions
+• Map of the Day: everyone starts from the same place
+• Daily quests, badges, levels and avatars
+• Plays offline. No sign-in, no ads, no tracking.
 
-Test your general knowledge and rule the map!
+Think you know Britain? Prove it.
 
 - **Contact email / website:** (you enter this in Play Console)
 - **Privacy policy URL:** https://crmedya19-source.github.io/81ilapp/site/uk/privacy.html

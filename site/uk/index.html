@@ -322,13 +322,13 @@ button.pill{border:0;color:inherit;font:inherit}
   <div class="card dly" id="dCard"></div>
   <div class="card dly" id="tCard"></div>
   <div class="row slim champc" id="chC" hidden></div>
-  <button class="frrow" id="bFr" hidden><span class="fi">👥</span><span class="ft"><b>Arkadaşlar</b><small id="frS">Arkadaş ekle, odaya çağır</small></span><span class="fav" id="frAv"></span><span class="fg">›</span></button>
+  <button class="frrow" id="bFr" hidden><span class="fi">👥</span><span class="ft"><b>Friends</b><small id="frS">Add friends, invite to a room</small></span><span class="fav" id="frAv"></span><span class="fg">›</span></button>
   <div class="sec">Modes</div>
   <div class="grid2">
-    <button class="mode" id="bRoom"><span class="ic">👥</span><span class="tx"><b>Arkadaşla oyna</b><small>Oda kur, kodu paylaş</small></span></button>
-    <button class="mode" id="bMq"><span class="ic">⚔️</span><span class="tx"><b>Meydan oku</b><small>10 soru, kim kazanacak?</small></span></button>
-    <button class="mode" id="bLig"><span class="ic">🏠</span><span class="tx"><b id="drT">Memleket Ligi</b><small id="ligS">İlin için puan topla</small></span></button>
-    <button class="mode" id="bSefer"><span class="ic">🏇</span><span class="tx"><b>Sefer Modu</b><small>Bölüm bölüm ilerle <span id="sfP"></span></small></span></button>
+    <button class="mode" id="bRoom"><span class="ic">👥</span><span class="tx"><b>Play with friends</b><small>Create a room, share the code</small></span></button>
+    <button class="mode" id="bMq"><span class="ic">⚔️</span><span class="tx"><b>Challenge</b><small>10 questions, who wins?</small></span></button>
+    <button class="mode" id="bLig"><span class="ic">🏠</span><span class="tx"><b id="drT">Hometown League</b><small id="ligS">Score points for your county</small></span></button>
+    <button class="mode" id="bSefer"><span class="ic">🏇</span><span class="tx"><b>Campaign Mode</b><small>Progress stage by stage <span id="sfP"></span></small></span></button>
   </div>
   <div class="tiles" id="tilesA">
     <button id="bQuest"><span>🎯</span>Quests</button>
@@ -338,8 +338,8 @@ button.pill{border:0;color:inherit;font:inherit}
   </div>
   <div class="mini">
     <button class="chipb" id="bBox" hidden><span>🎁</span><span><b>My boxes</b><small id="boxS"></small></span></button>
-    <button class="chipb" id="bAdJ"><span>🎬</span><span><b>Reklam izle</b><small id="adS">+1 joker kazan</small></span></button>
-    <button class="chipb" id="bRef"><span>📣</span><span><b>Davet et</b><small>Arkadaş başı 3 joker</small></span></button>
+    <button class="chipb" id="bAdJ"><span>🎬</span><span><b>Watch an ad</b><small id="adS">+1 joker kazan</small></span></button>
+    <button class="chipb" id="bRef"><span>📣</span><span><b>Invite</b><small>3 jokers per friend</small></span></button>
   </div>
   <div class="foot"><button id="bHelp">How to play</button><span>·</span><button id="bSet">Settings</button></div>
 </section>
@@ -1232,7 +1232,7 @@ async function ntfPlan(){var LN=LNp();if(!LN)return;try{await LN.cancel({notific
   var L=[],used={},il=P.mem!=null&&IL[P.mem]?IL[P.mem].n:null,dn0=dayNo();
   [1,2,3,5,7].forEach(function(d,k){var at=new Date();at.setDate(at.getDate()+d);at.setHours(19,[0,30,0,15,0][k],0,0);var wd=at.getDay(),b=null;
     if(d===1&&(P.dayStreak||0)>=2)b="🔥 "+P.dayStreak+" günlük serin bu gece bitiyor! Tek bir maç yeter.";
-    else if(wd===0&&il&&!used.lig)b=(used.lig=1)&&"🏆 Memleket Ligi bu gece bitiyor! "+il+" için son puanları sen topla.";
+    else if(wd===0&&il&&!used.lig)b=(used.lig=1)&&"🏆 Hometown League bu gece bitiyor! "+il+" için son puanları sen topla.";
     else if(wd===6&&il&&!used.lig)b=(used.lig=1)&&"🏆 Lig yarın gece bitiyor. "+il+" şampiyon olabilir mi?";
     else if((P.box|0)>0&&!used.box)b=(used.box=1)&&"🎁 You have "+P.box+" unopened boxes. A joker might be inside!";
     if(!b){var pool=["🗺️ Map of the Day #"+(dn0+d)+" hazır! Herkes aynı başlangıçla, tek hak.","🎯 Daily questsin yenilendi: +40 XP ve 1 joker seni bekliyor.","⚔️ Rakipler haritayı paylaşıyor. Sen kaç il alırsın?",il?"🏠 "+il+" ligde senin desteğini bekliyor. Günün 10 sorusu hazır!":"🏠 Memleketini seç, ligde onun için yarış!","🧠 Bugün kaç soruyu bilebilirsin? Rakiplerin hazır."];b=pool[(dn0+d)%pool.length];if(used[b])b=pool[(dn0+d+1)%pool.length];used[b]=1}
@@ -1293,36 +1293,36 @@ function mqRun(Q,title,done){var k=0,sc=0,ans=[],T=15,tick=null;
     tick=setInterval(function(){if(!$("mOv").classList.contains("on")){clearInterval(tick);fin(null);return}left-=.25;var e=$("mqT");if(e){e.style.width=Math.max(0,left/T*100)+"%";e.style.background=left<5?"#ef4444":""}if(left<=0)fin(null)},250*(window.__FAST||1))}
   show()}
 function mqEm(a){return a.map(function(x){return x?"🟩":"🟥"}).join("")}
-function mqMenu(){modal("<button class='x' data-x='mOv'>✕</button><h3>⚔️ Meydan oku</h3><p class='mut' style='margin-top:-6px'>10 soruyu sen çöz, linki arkadaşına at. O da aynı soruları çözsün, bakalım kim daha iyi! Uygulaması olmayan arkadaşın linki tarayıcıda açıp oynayabilir.</p>"+
+function mqMenu(){modal("<button class='x' data-x='mOv'>✕</button><h3>⚔️ Challenge</h3><p class='mut' style='margin-top:-6px'>10 soruyu sen çöz, linki arkadaşına at. O da aynı soruları çözsün, bakalım kim daha iyi! Uygulaması olmayan arkadaşın linki tarayıcıda açıp oynayabilir.</p>"+
   "<button class='btn p big' id='mqNew' style='width:100%'>⚔️ Yeni meydan okuma başlat</button>"+
   "<div class='lbl' style='margin-top:14px'>Sana gelen kodu yaz</div><div class='num'><input id='mqIn' maxlength='6' autocomplete='off' placeholder='ÖRN: K7PX2M' style='text-transform:uppercase'><button class='btn y' id='mqGo'>Katıl</button></div>"+
-  ((P.mq||[]).length?"<div class='lbl' style='margin-top:14px'>Meydan okumaların</div>"+P.mq.slice(-6).reverse().map(function(m){return "<button class='row slim' data-m='"+m.c+"' style='width:100%'><span class='ic'>"+(m.own?"⚔️":"🛡️")+"</span><span class='tx'><b>"+m.c+"</b><small>"+(m.own?"Senin meydan okuman":"Katıldın")+" · "+m.s+" puan</small></span><span class='chev'>›</span></button>"}).join(""):""));
+  ((P.mq||[]).length?"<div class='lbl' style='margin-top:14px'>Challengemaların</div>"+P.mq.slice(-6).reverse().map(function(m){return "<button class='row slim' data-m='"+m.c+"' style='width:100%'><span class='ic'>"+(m.own?"⚔️":"🛡️")+"</span><span class='tx'><b>"+m.c+"</b><small>"+(m.own?"Senin meydan okuman":"Katıldın")+" · "+m.s+" puan</small></span><span class='chev'>›</span></button>"}).join(""):""));
   $("mqNew").onclick=mqStart;$("mqGo").onclick=function(){var c=$("mqIn").value.trim().toUpperCase();if(c.length===6)mqJoin(c);else toast("Kod 6 karakter olmalı")};
   $("mBox").querySelectorAll("[data-m]").forEach(function(b){b.onclick=function(){mqShow(b.dataset.m)}})}
 function mqSave(c,s,own){P.mq=(P.mq||[]).filter(function(m){return m.c!==c});P.mq.push({c:c,s:s,own:own?1:0,at:Date.now()});P.mq=P.mq.slice(-20);saveP()}
 function mqShareTxt(c,s,a){return "⚔️ Bilgi Savaşı meydan okuması!\n10 soruda "+s+" puan yaptım "+mqEm(a)+"\nBeni geçebilir misin? Kod: "+c+"\n"+MQ_URL+"?m="+c}
 async function mqStart(){dayTick();var Q=mqPick();if(Q.length<10){toast("Question not found");return}
-  mqRun(Q,"⚔️ Meydan okuma",async function(sc,ans){await CLOUD;var c=mqCode(),ok=false;
+  mqRun(Q,"⚔️ Challengema",async function(sc,ans){await CLOUD;var c=mqCode(),ok=false;
     try{if(DB&&UID&&!inClaude()){await DB.collection("meydan").doc(c).set({u:UID,ad:String(nmF(P.nick)||"Oyuncu").slice(0,16),il:P.mem==null?-1:P.mem,q:Q.map(qid),s:sc,a:ans,at:Date.now()});ok=true}}catch(e){console.warn(e)}
-    if(!ok){modal("<h3>⚔️ "+sc+" puan</h3><p>Meydan okuma kaydedilemedi, internet bağlantını kontrol edip tekrar dene.</p><div class='act'><button class='btn p' data-x='mOv'>OK</button></div>");return}
+    if(!ok){modal("<h3>⚔️ "+sc+" puan</h3><p>Challengema kaydedilemedi, internet bağlantını kontrol edip tekrar dene.</p><div class='act'><button class='btn p' data-x='mOv'>OK</button></div>");return}
     mqSave(c,sc,1);qev&&qev("play");
-    modal("<h3 style='text-align:center'>⚔️ Meydan okuma hazır!</h3><div style='text-align:center;font-size:44px;font-weight:800;color:var(--acc)'>"+sc+"<span style='font-size:18px;color:var(--mut)'>/150</span></div><p style='text-align:center;font-size:20px;letter-spacing:2px'>"+mqEm(ans)+"</p>"+
+    modal("<h3 style='text-align:center'>⚔️ Challengema hazır!</h3><div style='text-align:center;font-size:44px;font-weight:800;color:var(--acc)'>"+sc+"<span style='font-size:18px;color:var(--mut)'>/150</span></div><p style='text-align:center;font-size:20px;letter-spacing:2px'>"+mqEm(ans)+"</p>"+
       "<p style='text-align:center'>Kodun: <b style='letter-spacing:4px;font-size:22px;color:var(--acc)'>"+c+"</b></p><p class='mut' style='text-align:center;font-size:13px'>Linki arkadaşlarına gönder. Kim katılırsa skoru burada görünür.</p>"+
       "<div class='act'><button class='btn' id='mqR'>Sonuçlar</button><button class='btn p' id='mqS'>📤 Arkadaşına gönder</button></div>");
     $("mqS").onclick=function(){share(mqShareTxt(c,sc,ans))};$("mqR").onclick=function(){mqShow(c)}})}
 async function mqGet(c){await CLOUD;if(!DB||inClaude())return null;try{var d=await DB.collection("meydan").doc(c).get();return d.exists?d.data():null}catch(e){return null}}
-async function mqJoin(c){modal("<p style='text-align:center'>Meydan okuma yükleniyor<span class='dotl'><span>.</span><span>.</span><span>.</span></span></p>");var m=await mqGet(c);
+async function mqJoin(c){modal("<p style='text-align:center'>Challengema yükleniyor<span class='dotl'><span>.</span><span>.</span><span>.</span></span></p>");var m=await mqGet(c);
   if(!m){modal("<button class='x' data-x='mOv'>✕</button><h3>Bulunamadı</h3><p>Bu kodla bir meydan okuma yok ya da internet bağlantısı yok. Kodu kontrol et.</p>");return}
   if(m.u===UID||(P.mq||[]).some(function(x){return x.c===c})){mqShow(c);return}
   var mine=null;try{var cd=await DB.collection("meydan").doc(c).collection("c").doc(UID).get();if(cd.exists)mine=cd.data()}catch(e){}if(mine){mqSave(c,mine.s,0);mqShow(c);return}
   var map={};QB.forEach(function(q){map[qid(q)]=q});var Q=(m.q||[]).map(function(id){return map[id]}).filter(Boolean);
   if(Q.length<8){modal("<button class='x' data-x='mOv'>✕</button><h3>Güncelleme gerekli</h3><p>Bu meydan okumadaki soruların bazıları sende yok. Uygulamayı güncelleyip tekrar dene.</p>");return}
   modal("<h3 style='text-align:center'>⚔️ "+esc(nmF(m.ad)||"Bir oyuncu")+" sana meydan okuyor!</h3><p style='text-align:center'>"+Q.length+" soruda <b style='color:var(--acc)'>"+m.s+"</b> puan yaptı. Geçebilecek misin?</p><p class='mut' style='text-align:center;font-size:13px'>Her soruya 15 saniye. Hızlı cevap ek puan getirir. Tek hakkın var!</p><div class='act'><button class='btn' data-x='mOv'>Vazgeç</button><button class='btn p' id='mqP'>Başla</button></div>");
-  $("mqP").onclick=function(){dayTick();mqRun(Q,"⚔️ "+esc(nmF(m.ad)||"Meydan okuma"),async function(sc,ans){try{await DB.collection("meydan").doc(c).collection("c").doc(UID).set({ad:String(nmF(P.nick)||"Oyuncu").slice(0,16),s:sc,a:ans,at:Date.now()})}catch(e){console.warn(e)}
+  $("mqP").onclick=function(){dayTick();mqRun(Q,"⚔️ "+esc(nmF(m.ad)||"Challengema"),async function(sc,ans){try{await DB.collection("meydan").doc(c).collection("c").doc(UID).set({ad:String(nmF(P.nick)||"Oyuncu").slice(0,16),s:sc,a:ans,at:Date.now()})}catch(e){console.warn(e)}
     mqSave(c,sc,0);if(sc>m.s)CF.burst(140,["#facc15","#22c55e","#3b82f6"]);mqShow(c,{s:sc,a:ans})})}}
-async function mqShow(c,me){var m=await mqGet(c);if(!m){toast("Meydan okuma açılamadı");return}var L=[];
+async function mqShow(c,me){var m=await mqGet(c);if(!m){toast("Challengema açılamadı");return}var L=[];
   try{var qs=await DB.collection("meydan").doc(c).collection("c").orderBy("s","desc").limit(30).get();qs.forEach(function(d){var x=d.data();x.id=d.id;L.push(x)})}catch(e){}
-  var own=m.u===UID,my=me||L.filter(function(x){return x.id===UID})[0],h="<button class='x' data-x='mOv'>✕</button><h3>⚔️ Meydan okuma <span style='letter-spacing:3px;color:var(--acc)'>"+c+"</span></h3>";
+  var own=m.u===UID,my=me||L.filter(function(x){return x.id===UID})[0],h="<button class='x' data-x='mOv'>✕</button><h3>⚔️ Challengema <span style='letter-spacing:3px;color:var(--acc)'>"+c+"</span></h3>";
   if(my&&!own){var w=my.s>m.s,t=my.s===m.s;h+="<div style='text-align:center;font-size:30px;font-weight:800;margin:6px 0'>"+(w?"🏆 Kazandın!":t?"🤝 Berabere":"😅 Kaybettin")+"</div>"+
     "<div class='card'><div class='rw'><span>You</span><b>"+my.s+" "+mqEm(my.a||[])+"</b></div><div class='rw' style='border:0'><span>"+esc(nmF(m.ad)||"Rakip")+"</span><b>"+m.s+" "+mqEm(m.a||[])+"</b></div></div>"}
   var all=[{ad:(m.ad||"Kurucu")+" 👑",s:m.s,id:m.u}].concat(L).sort(function(a,b){return b.s-a.s});
@@ -1337,7 +1337,7 @@ function profCats(){var C=P.cat||{},ks=Object.keys(CATN).filter(function(k){retu
   var rt=function(k){return C[k][0]/C[k][1]},best=ks.filter(function(k){return C[k][1]>=5}).sort(function(a,b){return rt(b)-rt(a)});
   return "<h3 style='margin-top:14px'>📚 Categoriesin</h3>"+(best.length>=2?"<p class='mut' style='margin-top:-6px;font-size:13px'>En iyi: <b style='color:#4ade80'>"+CATN[best[0]]+"</b> · En zayıf: <b style='color:#f87171'>"+CATN[best[best.length-1]]+"</b></p>":"")+
     ks.map(function(k){var r=Math.round(rt(k)*100);return "<div style='margin:6px 0'><div style='display:flex;justify-content:space-between;font-size:13px'><span>"+CATN[k]+"</span><span class='mut'>%"+r+" · "+C[k][0]+"/"+C[k][1]+"</span></div><div class='bar'><i style='width:"+r+"%'></i></div></div>"}).join("")}
-function profMq(){var L=P.mq||[];if(!L.length)return "";var won=L.filter(function(m){return m.own}).length;return "<div class='card' style='margin-top:10px'><div class='rw' style='border:0'><span>⚔️ Meydan okumalar</span><b>"+won+" gönderdin · "+(L.length-won)+" katıldın</b></div></div>"}
+function profMq(){var L=P.mq||[];if(!L.length)return "";var won=L.filter(function(m){return m.own}).length;return "<div class='card' style='margin-top:10px'><div class='rw' style='border:0'><span>⚔️ Challengemalar</span><b>"+won+" gönderdin · "+(L.length-won)+" katıldın</b></div></div>"}
 
 /* ---------- gizli görevler ---------- */
 var MS_BIG=["İstanbul","Ankara","İzmir","Bursa","Antalya","Adana","Konya","Gaziantep","Kayseri","Mersin","Samsun","Trabzon","Erzurum","Diyarbakır","Eskişehir","Şanlıurfa","Van","Malatya","Kocaeli","Denizli","Sakarya","Hatay","Manisa","Sivas"];
@@ -1386,7 +1386,7 @@ function msEnd(){if(!G.pl.some(function(p){return p.ms}))return "";return "<div 
   return "<div style='display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-bottom:1px solid #1e293b;font-size:13px'><span style='color:"+p.col+";font-weight:700;min-width:62px'>"+esc(p.i===ME?"You":p.n)+"</span><span style='flex:1'>"+msTxt(p)+"</span><span>"+(d?"✅":"❌")+"</span></div>"}).join("")}
 
 /* ---------- kademeli açılan modlar + ana ekran ---------- */
-var UNL=[{id:"bLig",lv:2,nm:"Memleket Ligi"},{id:"bMq",lv:3,nm:"Meydan oku"},{id:"bSefer",lv:4,nm:"Sefer Modu"}];
+var UNL=[{id:"bLig",lv:2,nm:"Hometown League"},{id:"bMq",lv:3,nm:"Challenge"},{id:"bSefer",lv:4,nm:"Campaign Mode"}];
 function isUnl(u){return lvOf(P.xp)>=u.lv||(P.unl&&P.unl[u.id])}
 function unlRender(){var l=lvOf(P.xp);P.unl=P.unl||{};var news=[];
   if(P.unlInit==null){P.unlInit=1;UNL.forEach(function(u){if(l>=u.lv||(u.id==="bLig"&&P.mem!=null)||(u.id==="bMq"&&(P.mq||[]).length)||(u.id==="bSefer"&&P.sefer))P.unl[u.id]=1});saveP()}
@@ -1441,7 +1441,7 @@ $("bLook").onclick=renderLook;
 /* ---------- sefer haritası ---------- */
 function seferOpen(i){return i===0||!!(P.sefer&&P.sefer[i])}
 function renderSefer(){var S=P.sefer||{};var tot=0;Object.keys(S).forEach(function(k){tot+=S[k]});
-  modal("<button class='x' data-x='mOv'>✕</button><h3>🏇 Sefer Modu</h3><p class='mut' style='margin-top:-6px'>Bölgeleri sırayla kazan, her bölüm biraz daha zor. Toplam ⭐ "+tot+"/24</p>"+
+  modal("<button class='x' data-x='mOv'>✕</button><h3>🏇 Campaign Mode</h3><p class='mut' style='margin-top:-6px'>Bölgeleri sırayla kazan, her bölüm biraz daha zor. Toplam ⭐ "+tot+"/24</p>"+
   SEFER.map(function(c,i){var op=seferOpen(i),st=S[i+1]||0;return "<button class='qrow' data-s='"+i+"' style='width:100%;text-align:left;"+(op?"":"opacity:.4")+"'><div><b>"+(op?"":"🔒 ")+(i+1)+". "+c.t+"</b><div class='mut' style='font-size:12px'>"+c.bots+" rakip · "+DIFN[c.lvl]+" · "+c.tur+" rounds"+(c.cap?" · başkent "+IL[c.cap].n:" · başkenti sen seç")+"</div></div><span style='font-size:16px;white-space:nowrap'>"+[1,2,3].map(function(k){return k<=st?"⭐":"☆"}).join("")+"</span></button>"}).join(""));
   $("mBox").onclick=function(e){var b=e.target.closest("[data-s]");if(!b)return;var i=+b.dataset.s;if(!seferOpen(i)){toast("Önce "+SEFER[i-1].t+" seferini kazan");return}
     var c=SEFER[i];modal("<button class='x' data-x='mOv'>✕</button><h3>⚔️ Sefer "+(i+1)+" · "+c.t+"</h3><p>"+c.s+"</p><div class='card'><div class='rw'><span>Rakipler</span><b>"+c.bots+" × "+DIFN[c.lvl]+"</b></div><div class='rw'><span>Tur</span><b>"+c.tur+"</b></div><div class='rw' style='border:0'><span>Başkent</span><b>"+(c.cap?IL[c.cap].n:"Sen seç")+"</b></div></div>"+
@@ -1511,7 +1511,7 @@ function gCard(){if(inClaude())return "";var u=gUser();
   if(u)return "<div class='card gcard'><div><b>✅ Google hesabı bağlı</b><div class='mut' style='font-size:12px'>"+esc(gMail())+" · ilerlemen buluta kaydediliyor</div></div><button class='btn' id='gOut' style='padding:6px 10px;font-size:12px'>Çıkış</button></div><button class='gskip' id='gDel' style='display:block;margin:-6px auto 8px;color:#f87171'>Hesabımı ve verilerimi sil</button>";
   return "<div class='card gcard'><div><b>☁️ İlerlemeni kaybetme</b><div class='mut' style='font-size:12px'>Telefon değişse de seviyen, jokerlerin ve rozetlerin seninle gelsin.</div></div></div><button class='btn gbtn' id='gIn' style='width:100%;margin-bottom:10px'><span class='gG'>G</span>Google ile giriş yap</button>"}
 function gWire(){var a=$("gIn"),b=$("gOut"),c=$("gDel");if(a)a.onclick=function(){gLogin(a)};if(b)b.onclick=function(){gLogout()};if(c)c.onclick=gDelAsk}
-function gDelAsk(){modal("<button class='x' data-x='mOv'>✕</button><h3>🗑️ Hesabı sil</h3><p>Şunlar <b>kalıcı olarak</b> silinecek ve geri alınamaz:</p><ul style='margin:0 0 10px 18px;padding:0;line-height:1.6'><li>Google hesabı bağlantın ve oyuncu kimliğin</li><li>Buluttaki ilerleme yedeğin</li><li>Memleket Ligi kaydın, davet kodun</li><li>Bu telefondaki seviye, XP, joker ve rozetlerin</li></ul><p class='mut' style='font-size:12px'>Google hesabının kendisi silinmez, sadece bu oyundaki verilerin silinir.</p><button class='btn' id='gDelOk' style='width:100%;background:#dc2626;color:#fff'>Evet, kalıcı olarak sil</button><button class='btn' data-x='mOv' style='width:100%;margin-top:8px'>Vazgeç</button>");$("gDelOk").onclick=function(){gDelete(this)}}
+function gDelAsk(){modal("<button class='x' data-x='mOv'>✕</button><h3>🗑️ Hesabı sil</h3><p>Şunlar <b>kalıcı olarak</b> silinecek ve geri alınamaz:</p><ul style='margin:0 0 10px 18px;padding:0;line-height:1.6'><li>Google hesabı bağlantın ve oyuncu kimliğin</li><li>Buluttaki ilerleme yedeğin</li><li>Hometown League kaydın, davet kodun</li><li>Bu telefondaki seviye, XP, joker ve rozetlerin</li></ul><p class='mut' style='font-size:12px'>Google hesabının kendisi silinmez, sadece bu oyundaki verilerin silinir.</p><button class='btn' id='gDelOk' style='width:100%;background:#dc2626;color:#fff'>Evet, kalıcı olarak sil</button><button class='btn' data-x='mOv' style='width:100%;margin-top:8px'>Vazgeç</button>");$("gDelOk").onclick=function(){gDelete(this)}}
 async function gDelete(btn){var u=gUser();if(!u)return;btn.disabled=true;btn.textContent="Siliniyor…";window.__gDel=1;clearTimeout(GT);
   try{var F=await fbLoad(),fs=F.fs,id=u.uid;
     var del=[fs.collection("kayit").doc(id).delete(),fs.collection("lig").doc(id).delete(),fs.collection("davet").doc(id).delete()];if(P.codeReg)del.push(fs.collection("kod").doc(P.codeReg).delete());del.push(fs.collection("arkadas").doc(id).delete());
@@ -1560,7 +1560,7 @@ async function frPoll(){var ids=Object.keys(P.fr||{});await Promise.all(ids.map(
 async function frHome(){var b=$("bFr");if(!b||!FRREADY)return;var ids=Object.keys(P.fr||{});
   if(Date.now()-FRHT>45000){FRHT=Date.now();await frPoll()}
   var on=ids.filter(function(id){return frStat(FRST[id]).k});
-  $("frS").innerHTML=(FRIN.length?"<span class='frbadge'>"+FRIN.length+" yeni istek</span> ":"")+(ids.length?(on.length?"🟢 "+on.length+" çevrimiçi · ":"")+ids.length+" arkadaş":"Arkadaş ekle, odaya çağır");
+  $("frS").innerHTML=(FRIN.length?"<span class='frbadge'>"+FRIN.length+" yeni istek</span> ":"")+(ids.length?(on.length?"🟢 "+on.length+" çevrimiçi · ":"")+ids.length+" arkadaş":"Add friends, invite to a room");
   $("frAv").innerHTML=on.slice(0,4).map(function(id){return "<span>"+esc(String(P.fr[id].av||"😎").slice(0,4))+"</span>"}).join("")}
 function frRow(id,extra){var f=P.fr[id]||{},v=FRST[id],st=frStat(v),ad=nmF((v&&v.ad)||f.ad)||"Oyuncu",av=(v&&v.av)||f.av||"😎";
   return "<div class='frl' data-f='"+id+"'><span class='m'>"+esc(String(av).slice(0,4))+"<i class='"+st.k+"'></i></span><span class='n'><b>"+esc(ad)+"</b><small>"+st.t+"</small></span>"+(extra||"")+"</div>"}
@@ -1568,20 +1568,20 @@ function frSorted(){return Object.keys(P.fr||{}).sort(function(a,b){var x=frStat
 function frWatch(){frUnwatch();Object.keys(P.fr||{}).forEach(function(id){var r=frRt().ref("on/"+id),fn=r.on("value",function(s){FRST[id]=s.val();if($("frL"))frList();else frUnwatch()});FRL[id]=[r,fn]})}
 function frUnwatch(){Object.keys(FRL).forEach(function(id){try{FRL[id][0].off("value",FRL[id][1])}catch(e){}});FRL={}}
 function frList(){var L=$("frL");if(!L)return;var ids=frSorted();
-  L.innerHTML=ids.length?ids.map(function(id){var on=frStat(FRST[id]).k==="on";return frRow(id,(on?"<button class='btn p bt frInv' data-f='"+id+"'>Davet et</button>":"")+"<button class='btn bt frDel' data-f='"+id+"' title='Sil'>✕</button>")}).join(""):"<p class='mut' style='text-align:center'>Henüz arkadaşın yok. Arkadaşının kodunu yukarıya yaz!</p>";
+  L.innerHTML=ids.length?ids.map(function(id){var on=frStat(FRST[id]).k==="on";return frRow(id,(on?"<button class='btn p bt frInv' data-f='"+id+"'>Invite</button>":"")+"<button class='btn bt frDel' data-f='"+id+"' title='Sil'>✕</button>")}).join(""):"<p class='mut' style='text-align:center'>Henüz arkadaşın yok. Arkadaşının kodunu yukarıya yaz!</p>";
   L.querySelectorAll(".frInv").forEach(function(b){b.onclick=async function(){var id=b.dataset.f;b.disabled=true;
     if(RM&&RM.r){await frCall(id,b);return}
     try{b.textContent="Oda kuruluyor…";close("mOv");await rmJoin(rmCode(),true);if(RM)await frCall(id,null)}catch(e){toast("Davet gönderilemedi")}}});
   L.querySelectorAll(".frDel").forEach(function(b){b.onclick=function(){var id=b.dataset.f,f=P.fr[id]||{};if(b.dataset.ok){frDel(id).then(frList)}else{b.dataset.ok=1;b.textContent="Sil?";b.style.background="#dc2626";b.style.color="#fff";setTimeout(function(){if(b.isConnected){delete b.dataset.ok;b.textContent="✕";b.style.background="";b.style.color=""}},2500)}}})}
-async function frOpen(){if(!frOk()){toast("Arkadaşlar için internet gerekli");return}
+async function frOpen(){if(!frOk()){toast("Friends için internet gerekli");return}
   await frInbox();await frPoll();
-  modal("<button class='x' data-x='mOv'>✕</button><h3>👥 Arkadaşlar</h3>"+
+  modal("<button class='x' data-x='mOv'>✕</button><h3>👥 Friends</h3>"+
     "<div class='card'><div class='rw' style='border:0'><span>Senin kodun</span><b style='letter-spacing:3px;font-size:18px'>"+myCode()+"</b></div><button class='btn' id='frSh' style='width:100%'>📤 Kodumu paylaş</button></div>"+
     "<div class='card'><div class='lbl'>Arkadaş ekle</div><div style='display:flex;gap:8px'><input id='frC' maxlength='6' placeholder='ARKADAŞ KODU' autocomplete='off' style='flex:1;text-transform:uppercase;letter-spacing:4px'><button class='btn p' id='frAddGo'>Ekle</button></div></div>"+
     (FRIN.length?"<div class='card'><div class='lbl'>🔔 Arkadaşlık istekleri</div>"+FRIN.map(function(x,i){return "<div class='frl'><span class='m'>"+esc(String(x.av||"😎").slice(0,4))+"</span><span class='n'><b>"+esc(nmF(x.ad)||"Oyuncu")+"</b><small>seni arkadaş olarak eklemek istiyor</small></span><button class='btn p bt frOk' data-i='"+i+"'>Kabul</button><button class='btn bt frNo' data-i='"+i+"'>✕</button></div>"}).join("")+"</div>":"")+
-    "<div class='card'><div class='lbl'>Arkadaşların</div><div id='frL'></div></div>");
+    "<div class='card'><div class='lbl'>Friendsın</div><div id='frL'></div></div>");
   frList();frWatch();
-  $("frSh").onclick=function(){share("⚔️ In Knowledge War I took arkadaş olalım!\nArkadaş kodum: "+myCode()+"\nOyunda 👥 Arkadaşlar → kodu yaz.")};
+  $("frSh").onclick=function(){share("⚔️ In Knowledge War I took arkadaş olalım!\nArkadaş kodum: "+myCode()+"\nOyunda 👥 Friends → kodu yaz.")};
   $("frAddGo").onclick=async function(){var b=this;b.disabled=true;var ok=await frAdd($("frC").value);b.disabled=false;if(ok)$("frC").value=""};
   var ins=FRIN.slice();document.querySelectorAll(".frOk").forEach(function(b){b.onclick=async function(){await frAccept(ins[+b.dataset.i]);frOpen()}});
   document.querySelectorAll(".frNo").forEach(function(b){b.onclick=async function(){await frDeny(ins[+b.dataset.i]);frOpen()}})}
@@ -1645,10 +1645,10 @@ function ligMap(agg){var mx=agg.length?agg[0].v:1,rk={};agg.forEach(function(a,i
   return "<svg viewBox='0 0 1000 422' style='width:100%;display:block;background:#0b1222;border-radius:12px;margin:6px 0'>"+MAP.il.map(function(x){var i=rk[x.id],f="#1e293b";if(i!=null){var k=agg[i].v/Math.max(1,mx);f=i===0?"#facc15":i<3?"#f59e0b":"hsl(210,80%,"+(22+k*40).toFixed(0)+"%)"}if(x.id===P.mem&&i==null)f="#334155";return "<path d='"+x.d+"' fill='"+f+"' stroke='"+(x.id===P.mem?"#fff":"#0b1222")+"' stroke-width='"+(x.id===P.mem?2.5:.8)+"'/>"}).join("")+"</svg>"}
 async function renderLig(){if(P.mem==null){memPick();return}lqFix();
   var wk=weekKey(),mine=P.ligW===wk?(P.ligP||0):0;
-  var head="<button class='x' data-x='mOv'>✕</button><h3>"+(DERNEK?"🏆 Dernek Sıralaması":"🏠 Memleket Ligi")+"</h3><div class='mut' style='margin-top:-6px;font-size:13px'>Bu hafta · bitişe "+weekLeft()+"</div>"+
+  var head="<button class='x' data-x='mOv'>✕</button><h3>"+(DERNEK?"🏆 Dernek Sıralaması":"🏠 Hometown League")+"</h3><div class='mut' style='margin-top:-6px;font-size:13px'>Bu hafta · bitişe "+weekLeft()+"</div>"+
    "<div class='card' style='margin-top:8px'><div class='rw'><span>Memleketin</span><b>"+esc(IL[P.mem].n)+" <button class='btn' id='memCh' style='padding:4px 10px;font-size:12px'>Değiştir</button></b></div><div class='rw' style='border:0'><span>Bu hafta katkın</span><b>"+fmt(mine)+" puan</b></div></div>"+lqCard()+"<button class='btn' id='ligInv' style='width:100%;margin-top:8px'>📣 Hemşerini çağır, "+esc(IL[P.mem].n)+" güçlensin</button>";
   modal(head+"<div class='seg' id='ligT' style='margin-top:10px'><button data-v='ort'>Ortalama</button><button data-v='top'>Toplam</button></div><div id='ligB'><p class='mut'>Sıralama yükleniyor…</p></div>");$("memCh").onclick=function(){memPick()};if(!memCanFix())$("memCh").style.display="none";
-  if($("lqGo"))$("lqGo").onclick=lqStart;$("ligInv").onclick=function(){share("🏠 "+IL[P.mem].n+" Memleket Ligi'nde yarışıyor, takıma gel!\n"+refMsg())};segSet("ligT",LIGC);seg("ligT",function(v){LIGC=v;renderLig()});
+  if($("lqGo"))$("lqGo").onclick=lqStart;$("ligInv").onclick=function(){share("🏠 "+IL[P.mem].n+" Hometown League'nde yarışıyor, takıma gel!\n"+refMsg())};segSet("ligT",LIGC);seg("ligT",function(v){LIGC=v;renderLig()});
   var box=function(){return $("ligB")};var to=setTimeout(function(){if(box())box().innerHTML="<p class='mut'>Sıralamaya ulaşılamadı, biraz sonra tekrar dene.</p>"},10000);
   try{await CLOUD;if(!DB){clearTimeout(to);if(box())box().innerHTML="<p>İl sıralaması burada açılamadı. Sıralamayı görmek ve puanını göndermek için Claude'a giriş yapmış olman ve bu oyuna davet edilmiş olman gerekiyor.</p><p class='mut'>Puanların yine de telefonda birikiyor; bağlanınca gönderilir.</p>";return}
     ligPush();var rows=await ligFetch(wk),last=null;try{var lr=await ligFetch(lastWeekKey());last=ligAgg(lr);if(!champOk(lr,last))last=null}catch(e){}clearTimeout(to);if(!box())return;
@@ -1908,10 +1908,10 @@ async function refSync(){await CLOUD;if(!DB||!UID)return null;var c=myCode();
   try{if(P.codeReg!==c){await DB.collection("kod").doc(c).set({u:UID,at:Date.now()});P.codeReg=c;saveP()}}catch(e){}
   try{var q=await DB.collection("davet").where("ref","==",c).get();var n=Math.min(REFMAX,q.docs.filter(function(d){return d.id!==UID}).length),got=P.refGot||0;
     if(n>got){var j=(n-got)*3;P.refGot=n;P.jk+=j;saveP();try{renderHome()}catch(e){}toast("📣 "+(n-got)+" arkadaşın katıldı! +"+j+" joker");CF.burst(80,["#facc15","#22c55e"])}return n}catch(e){return null}}
-function refMsg(){return "⚔️ In Knowledge War I took "+(P.mem!=null?IL[P.mem].n+" için ":"")+"yarışalım!\nDavet kodum: "+myCode()+"\nOyunda \"Davet et\" kısmına yaz, ikimiz de 3 joker kazanalım 🃏"}
+function refMsg(){return "⚔️ In Knowledge War I took "+(P.mem!=null?IL[P.mem].n+" için ":"")+"yarışalım!\nDavet kodum: "+myCode()+"\nOyunda \"Invite\" kısmına yaz, ikimiz de 3 joker kazanalım 🃏"}
 async function openRef(){await CLOUD;var c=myCode(),canUse=!P.refUsed;
-  modal("<button class='x' data-x='mOv'>✕</button><h3>📣 Davet et, kazan</h3><p class='mut' style='margin-top:-6px'>Kodunla gelen her arkadaşın için <b style='color:var(--acc)'>3 joker</b>. Arkadaşın da 3 joker kazanır.</p>"+
-   "<div class='card' style='text-align:center'><div class='mut' style='font-size:12px'>Senin davet kodun</div><div style='font-size:34px;font-weight:800;letter-spacing:6px;margin:4px 0'>"+c+"</div><button class='btn y' id='rfSh' style='width:100%'>📤 Arkadaşına gönder</button><div class='mut' id='rfN' style='font-size:12px;margin-top:8px'>"+(DB?"Davet ettiklerin yükleniyor…":"")+"</div></div>"+
+  modal("<button class='x' data-x='mOv'>✕</button><h3>📣 Invite, kazan</h3><p class='mut' style='margin-top:-6px'>Kodunla gelen her arkadaşın için <b style='color:var(--acc)'>3 joker</b>. Arkadaşın da 3 joker kazanır.</p>"+
+   "<div class='card' style='text-align:center'><div class='mut' style='font-size:12px'>Senin davet kodun</div><div style='font-size:34px;font-weight:800;letter-spacing:6px;margin:4px 0'>"+c+"</div><button class='btn y' id='rfSh' style='width:100%'>📤 Arkadaşına gönder</button><div class='mut' id='rfN' style='font-size:12px;margin-top:8px'>"+(DB?"Invitetiklerin yükleniyor…":"")+"</div></div>"+
    (canUse?"<div class='lbl' style='margin-top:12px'>Seni biri mi davet etti? Kodunu yaz</div><div class='num'><input id='rfIn' maxlength='6' placeholder='KOD' autocomplete='off' style='text-transform:uppercase;letter-spacing:4px'><button class='btn p' id='rfOk'>Kazan</button></div>":"<p class='mut' style='font-size:12px;margin-top:10px'>✓ Davet kodu kullandın ("+esc(P.refUsed)+")</p>")+
    (DB?"":"<p class='mut' style='font-size:12px'>Kodların çalışması için çevrimiçi olman gerekiyor.</p>"));
   $("rfSh").onclick=function(){share(refMsg())};
@@ -1935,7 +1935,7 @@ function coachEnd(){if(!P.tutDone){P.tutDone=true;saveP()}}
 var CHAMP=null;
 function applyChamp(){CHAMP=P.champ&&P.champ.v2&&P.champ.w===lastWeekKey()&&P.champ.il!=null?P.champ.il:null;var e=$("chC");if(!e)return;
   if(CHAMP==null){e.hidden=true;return}e.hidden=false;var mine=P.mem===CHAMP;
-  e.innerHTML="<span class='ic'>🏆</span><span class='tx'><b>Haftanın şampiyonu: "+esc(IL[CHAMP].n)+"</b><small>"+(mine?"Senin memleketin! Bu hafta haritada 🏆 ile görünüyor":"Geçen haftanın Memleket Ligi birincisi · ort. "+P.champ.v)+"</small></span>";
+  e.innerHTML="<span class='ic'>🏆</span><span class='tx'><b>Haftanın şampiyonu: "+esc(IL[CHAMP].n)+"</b><small>"+(mine?"Senin memleketin! Bu hafta haritada 🏆 ile görünüyor":"Geçen haftanın Hometown League birincisi · ort. "+P.champ.v)+"</small></span>";
   e.classList.toggle("mine",mine)}
 function champOk(rows,agg){return !!(rows&&rows.length>=5&&agg&&agg.length>=3)}
 async function champSync(){applyChamp();await CLOUD;if(!DB)return;var lw=lastWeekKey();if(P.champ&&P.champ.w===lw&&P.champ.v2)return;
@@ -2129,7 +2129,7 @@ function drWelcome(){modal("<div class='intro'><div class='ie'>🇹🇷</div><h3
 function memCanFix(){if(!DERNEK)return true;return P.mem==null||(!P.memFix&&NOW()-(P.memGrace||P.memAt||0)<864e5)}
 
 /* ---------- ana ekran ---------- */
-function drHome(){try{resRow()}catch(x){}var e=$("ligS"),t=$("drT");if(!DERNEK){try{$("bLig").querySelector(".ic").textContent="🏠"}catch(x){}if(t)t.textContent="Memleket Ligi";if(e)e.innerHTML=P.mem==null?"İlini seç, puan topla":esc(IL[P.mem].n)+" için puan topla"+(lqDone()?" · sınav ✓":" · 📝 günün sınavı seni bekliyor");e=null;t=null}if(t)t.textContent=P.mem!=null?drN(P.mem):"Derneğim";
+function drHome(){try{resRow()}catch(x){}var e=$("ligS"),t=$("drT");if(!DERNEK){try{$("bLig").querySelector(".ic").textContent="🏠"}catch(x){}if(t)t.textContent="Hometown League";if(e)e.innerHTML=P.mem==null?"Pick your county, score points":esc(IL[P.mem].n)+" için puan topla"+(lqDone()?" · sınav ✓":" · 📝 günün sınavı seni bekliyor");e=null;t=null}if(t)t.textContent=P.mem!=null?drN(P.mem):"Derneğim";
   if(e){if(P.mem==null)e.textContent="Memleketini seç, derneğine katıl";else{var n=wkN(),now=NOW(),k=kurT0(n),tot=spTot(spDay());
     e.innerHTML=(now>=k-LOBBY&&now<kurEnd(n)?"<b style='color:#f87171'>🔴 Kurultay şimdi! Katıl</b>":"Bugün <b style='color:var(--acc)'>"+tot+"/100</b> savaş puanı"+(now<voteEnd(n)?" · 🗳️ savaş oylaması açık":""))}}
   var b=$("bBox");if(b){var c=boxCount();b.hidden=!c;$("boxS").textContent=c+" boxes, open them!"}var hb=$("hBox");if(hb)hb.textContent=boxCount()}

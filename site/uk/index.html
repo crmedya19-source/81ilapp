@@ -668,7 +668,7 @@ async function botAllyThink(p){if(!canAlly(p.i)||Math.random()>.25)return;var L=
   setInfo(dot(p)+esc(p.n)+" is seeking an alliance…");await propose(p.i,rnd(c).i)}
 function allyMenu(){var c=allyCands(ME);if(!c.length){toast("Nobody to ally with right now");return}
   modal("<button class='x' data-x='mOv'>✕</button><h3>🤝 Kiminle ittifak?</h3><p class='mut' style='margin-top:-6px;font-size:13px'>3 tur boyunca birbirinize saldırmazsınız. Ama müttefikine saldırırsan ihanet edersin: o anki savunması zayıf olur ama seni asla affetmez 🗡️</p>"+
-   c.map(function(p){var lead=leaderIdx()===p.i;return "<button class='btn' data-al='"+p.i+"' style='width:100%;margin-top:8px;border-left:6px solid "+p.col+";text-align:left'>"+esc(p.av||"")+" "+esc(p.n)+" · "+ownCount(p.i)+" il"+(lead?" 👑":"")+(G.hate&&G.hate[p.i]===ME?" · angry with you 😠":"")+"</button>"}).join(""));
+   c.map(function(p){var lead=leaderIdx()===p.i;return "<button class='btn' data-al='"+p.i+"' style='width:100%;margin-top:8px;border-left:6px solid "+p.col+";text-align:left'>"+esc(p.av||"")+" "+esc(p.n)+" · "+ownCount(p.i)+" regions"+(lead?" 👑":"")+(G.hate&&G.hate[p.i]===ME?" · angry with you 😠":"")+"</button>"}).join(""));
   $("mBox").onclick=function(e){var b=e.target.closest("[data-al]");if(!b)return;var j=+b.dataset.al;close("mOv");G.propUsed=true;
     if(G.client){G.myTurn=false;G.busy=true;$("chips").innerHTML="";setAct("…",false);setInfo("🤝 Offer sent, waiting for reply…");rmAnswer({k:"tgt",id:G.myTurnId,ally:j});return}
     G.busy=true;$("chips").innerHTML="";setAct("…",false);propose(ME,j).then(function(){G.busy=false;if(!G.over)humanChips(targets(0))})}}
@@ -959,7 +959,7 @@ function replayStart(done){
     var x=ev[k++];var old=cnt[x[0]];if(old!=null)cnt[old]=(cnt[old]||0)-1;cnt[x[0]]=x[1];cnt[x[1]]=(cnt[x[1]]||0)+1;
     rp(x[0],x[1]);if(x[1]>=0){flash(x[0]);if(k%3===0&&g0.pl[x[1]]){try{FX.ring(IL[x[0]].c,g0.pl[x[1]].col)}catch(e){}}}
     var mine=0;for(var id in cnt){}
-    var n=$("rpN");if(n)n.textContent="You: "+(RPC(g0,ev,k))+" il";
+    var n=$("rpN");if(n)n.textContent="You: "+(RPC(g0,ev,k))+" regions";
     setTimeout(step,d)}
   setTimeout(step,500)}
 function RPC(g,ev,k){var o={};for(var i=0;i<k;i++)o[ev[i][0]]=ev[i][1];var c=0;for(var id in o)if(o[id]===0)c++;return c}
@@ -981,7 +981,7 @@ function endGame(){if(G.over)return;G.over=true;gClear();clearTg();$("bnr").clas
   if(place===1){SND.win();CF.burst(160,COL.concat(["#facc15","#fff"]));setTimeout(function(){CF.burst(120,COL)},700)}
   var md=["🥇","🥈","🥉","4."];
   var h=(G.sefer?"<div style='text-align:center' class='mut'>⚔️ Sefer "+G.sefer+" · "+SEFER[G.sefer-1].t+"</div><div style='text-align:center;font-size:34px;letter-spacing:4px;margin:4px 0'>"+[1,2,3].map(function(k){return k<=sst?"⭐":"☆"}).join("")+"</div><div class='mut' style='text-align:center;font-size:12px'>⭐ win · ⭐ capital undamaged · ⭐ every region yours</div>"+(sfirst?"<p style='text-align:center'>🎁 First win reward: +100 XP · +1 joker</p>":""):"")+(G.daily?"<div style='text-align:center' class='mut'>🗺️ Map of the Day #"+dayNo()+" · "+dayTxt()+(G.ranked?"":" · unranked")+"</div>":"")+"<h3 style='text-align:center'>"+(place===1?"🎉 You won!":mine.p.alive?"Match over":"💀 Eliminated")+"</h3>"+
-  rk.map(function(r,i){return "<div class='rk' style='border-color:"+r.p.col+"'><span class='m'>"+md[i]+"</span><span style='flex:1'>"+esc(r.p.n)+(r.p.alive?"":" <span class='mut'>(elendi)</span>")+"</span><b>"+r.c+" il"+(r.b?" <span style='color:#facc15'>+"+r.b+" 🕵️</span>":"")+"</b></div>"}).join("")+msEnd()+
+  rk.map(function(r,i){return "<div class='rk' style='border-color:"+r.p.col+"'><span class='m'>"+md[i]+"</span><span style='flex:1'>"+esc(r.p.n)+(r.p.alive?"":" <span class='mut'>(out)</span>")+"</span><b>"+r.c+" regions"+(r.b?" <span style='color:#facc15'>+"+r.b+" 🕵️</span>":"")+"</b></div>"}).join("")+msEnd()+
   "<div class='card' style='margin-top:10px'><div class='rw'><span>Score</span><b>"+fmt(score)+"</b></div><div class='rw'><span>Correct answers</span><b>"+G.st.cor+"/"+G.st.ans+"</b></div><div class='rw'><span>Regions conquered</span><b>"+G.st.conq+"</b></div><div class='rw'><span>En uzun seri</span><b>"+G.st.sbest+"</b></div><div class='rw' style='border:0'><span>XP earned</span><b style='color:var(--acc)'>+"+xp+"</b></div></div>"+
   (l1>l0?"<p style='text-align:center;font-weight:700'>⬆️ Level up: "+l1+" · "+title(l1)+"</p>"+(function(){var u=[];for(var x=l0+1;x<=l1;x++)u=u.concat(unlockedAt(x));return u.length?"<p style='text-align:center'>🎨 Unlocked: "+u.join(", ")+"</p>":""})():"")+
   (nb.length?"<p style='text-align:center'>Yeni rozet: "+nb.map(function(b){return b[1]+" "+b[2]}).join(", ")+"</p>":"")+
@@ -1861,7 +1861,7 @@ function rmClientEnd(d){if(G.over)return;G.over=true;clearTg();$("bnr").classLis
   P.xp+=xp;P.games++;if(place===1){P.wins++;qev("win")}qev("play");spAdd("m");P.conq+=G.st.conq;P.caps+=G.st.caps;P.streakBest=Math.max(P.streakBest,G.st.sbest);P.best=Math.max(P.best,score);saveP();checkBadges();ligAdd(score);
   if(place===1){SND.win();CF.burst(160,COL.concat(["#facc15","#fff"]))}
   var md=["🥇","🥈","🥉","4."];
-  setTimeout(function(){modal("<h3 style='text-align:center'>👥 Oda maçı bitti</h3>"+rk.map(function(r,i){return "<div class='rk' style='border-color:"+r.p.col+"'><span class='m'>"+md[i]+"</span><span style='flex:1'>"+esc(r.p.n)+(r.alive?"":" <span class='mut'>(elendi)</span>")+"</span><b>"+r.c+" il</b></div>"}).join("")+
+  setTimeout(function(){modal("<h3 style='text-align:center'>👥 Oda maçı bitti</h3>"+rk.map(function(r,i){return "<div class='rk' style='border-color:"+r.p.col+"'><span class='m'>"+md[i]+"</span><span style='flex:1'>"+esc(r.p.n)+(r.alive?"":" <span class='mut'>(out)</span>")+"</span><b>"+r.c+" regions</b></div>"}).join("")+
     "<div class='card' style='margin-top:10px'><div class='rw'><span>Score</span><b>"+fmt(score)+"</b></div><div class='rw'><span>Correct answers</span><b>"+G.st.cor+"/"+G.st.ans+"</b></div><div class='rw' style='border:0'><span>XP earned</span><b style='color:var(--acc)'>+"+xp+"</b></div></div>"+
 
     "<div class='act' style='margin-top:10px'><button class='btn' id='cHome'>Main menu</button><button class='btn p' id='cStay'>Odada kal</button></div>"+
@@ -2201,11 +2201,11 @@ function seasonMap(own){return "<svg viewBox='0 0 1000 422' class='smap' id='sMa
 async function tHarita(B){var n=wkN(),s=seaN(n),own=await ownNow(n),cnt={};IDS.forEach(function(i){cnt[own[i]]=(cnt[own[i]]||0)+1});
   var L=Object.keys(cnt).map(function(k){return{il:+k,c:cnt[k]}}).sort(function(a,b){return (b.c-a.c)||IL[a.il].n.localeCompare(IL[b.il].n,"tr")}),me=cnt[P.mem]||0,lost=own[P.mem]!==P.mem;
   var h="<div class='mut' style='font-size:13px;text-align:center'>Sezon "+seaD(s)+" · "+(4-n%4)+" hafta kaldı · sezon sonunda harita sıfırlanır</div>"+seasonMap(own)+
-   "<p style='text-align:center;margin:4px 0 10px'><b style='color:var(--acc)'>"+esc(drN(P.mem))+"</b>: "+me+" il"+(lost?" · <span style='color:#f87171'>memleketimiz "+esc(drN(own[P.mem]))+" elinde!</span>":"")+"</p>"+
-   "<div class='lbl'>En geniş topraklar</div>"+(L[0].c<2?"<div class='card mut' style='font-size:14px'>Bu sezon henüz kimse toprak almadı. İlk fethi derneğimiz yapsın! ⚔️</div>":"")+L.filter(function(a){return a.c>1}).slice(0,8).map(function(a,i){return "<div class='rk' style='border-color:hsl("+drHue(a.il)+",60%,50%)'><span class='m'>"+(i+1)+".</span><span style='flex:1'>"+esc(drN(a.il))+"</span><b>"+a.c+" il</b></div>"}).join("")+
+   "<p style='text-align:center;margin:4px 0 10px'><b style='color:var(--acc)'>"+esc(drN(P.mem))+"</b>: "+me+" regions"+(lost?" · <span style='color:#f87171'>memleketimiz "+esc(drN(own[P.mem]))+" elinde!</span>":"")+"</p>"+
+   "<div class='lbl'>En geniş topraklar</div>"+(L[0].c<2?"<div class='card mut' style='font-size:14px'>Bu sezon henüz kimse toprak almadı. İlk fethi derneğimiz yapsın! ⚔️</div>":"")+L.filter(function(a){return a.c>1}).slice(0,8).map(function(a,i){return "<div class='rk' style='border-color:hsl("+drHue(a.il)+",60%,50%)'><span class='m'>"+(i+1)+".</span><span style='flex:1'>"+esc(drN(a.il))+"</span><b>"+a.c+" regions</b></div>"}).join("")+
    "<p class='mut' style='font-size:12px'>Haritada bir ile dokun, kimin elinde olduğunu gör.</p>";
   if(s>S0){var ps=await sonucGet(s*4-1);if(ps){var pc={};IDS.forEach(function(i){pc[ps.o[i]]=(pc[ps.o[i]]||0)+1});var ch=Object.keys(pc).map(Number).sort(function(a,b){return (pc[b]-pc[a])||(a-b)})[0];
-    if(pc[ch]>1)h="<div class='card' style='text-align:center;border:1px solid #facc15'>🏆 Geçen sezonun şampiyonu: <b>"+esc(drN(ch))+"</b> <span class='mut'>("+pc[ch]+" il)</span></div>"+h;
+    if(pc[ch]>1)h="<div class='card' style='text-align:center;border:1px solid #facc15'>🏆 Geçen sezonun şampiyonu: <b>"+esc(drN(ch))+"</b> <span class='mut'>("+pc[ch]+" regions)</span></div>"+h;
     if(pc[ch]>1&&ch===P.mem&&P.boxS!==s-1)h+="<button class='btn y' id='hBx' style='width:100%;margin-top:8px'>🎁 Şampiyonluk altın kutunu al</button>"}}
   B.innerHTML=h;$("sMap").onclick=function(e){var p=e.target.closest("[data-i]");if(!p)return;var i=+p.dataset.i;toast(IL[i].n+(own[i]===i?" · kendi derneğinde":" · "+drN(own[i])+" elinde"))};
   if($("hBx"))$("hBx").onclick=function(){if(P.boxS===s-1)return;P.boxS=s-1;P.boxG=(P.boxG||0)+1;saveP();renderHome();CF.burst(140,["#facc15","#fff"]);toast("🎁 +1 golden box");this.remove()}}

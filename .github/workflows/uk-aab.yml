@@ -1,0 +1,64 @@
+name: UK AAB
+on:
+  push:
+    paths:
+      - 'uk-app/**'
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Web dosyasını hazırla
+        run: |
+          cd uk-app
+          mkdir -p www resources
+          sed -e 's#<html lang="tr">#<html lang="en">#' -e '/name="robots"/d' ../site/uk/index.html > www/index.html
+          cp icon.png resources/icon.png
+          python3 -c "from PIL import Image;im=Image.open('icon.png').convert('RGB');s=Image.new('RGB',(2732,2732),(15,23,42));im=im.resize((1100,1100));s.paste(im,((2732-1100)//2,(2732-1100)//2));s.save('resources/splash.png')" || cp icon.png resources/splash.png
+      - name: Paketleri kur
+        run: cd uk-app && npm install --legacy-peer-deps
+      - name: Android projesi
+        run: cd uk-app && npx cap add android
+      - name: Simgeler
+        run: cd uk-app && npx @capacitor/assets generate --android --iconBackgroundColor '#0f172a' --splashBackgroundColor '#0f172a' || echo "simge üretilemedi"
+      - name: Senkronize et
+        run: cd uk-app && npx cap sync android
+      - name: Sürüm numarası
+        run: |
+          G=uk-app/android/app/build.gradle
+          sed -i "s/versionCode [0-9]*/versionCode ${{ github.run_number }}/" $G
+          sed -i "s/versionName \"[^\"]*\"/versionName \"1.0.${{ github.run_number }}\"/" $G
+          grep -n "version\|applicationId" $G
+      - name: AAB derle ve imzala
+        env:
+          KS: ${{ secrets.KEYSTORE_B64 }}
+          KP: ${{ secrets.KEYSTORE_PASS }}
+        run: |
+          if [ -z "$KS" ]; then echo "İmza anahtarı yok"; exit 1; fi
+          cd uk-app/android
+          chmod +x gradlew
+          ./gradlew bundleRelease --no-daemon
+          echo "$KS" | base64 -d > ../release.jks
+          jarsigner -sigalg SHA256withRSA -digestalg SHA-256 -keystore ../release.jks -storepass "$KP" app/build/outputs/bundle/release/app-release.aab il81
+          rm ../release.jks
+      - uses: actions/upload-artifact@v4
+        with:
+          name: uk-playstore-aab
+          path: uk-app/android/app/build/outputs/bundle/release/app-release.aab
+      - name: Direkt indirme linkine koy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp uk-app/android/app/build/outputs/bundle/release/app-release.aab knowledge-war-uk.aab
+          gh release delete uk-aab -y --cleanup-tag || true
+          gh release create uk-aab knowledge-war-uk.aab -t "UK Play Store AAB (1.0.${{ github.run_number }})" -n "Play Console icin knowledge-war-uk.aab dosyasini indir." --prerelease

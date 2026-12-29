@@ -984,7 +984,7 @@ function endGame(){if(G.over)return;G.over=true;gClear();clearTg();$("bnr").clas
   rk.map(function(r,i){return "<div class='rk' style='border-color:"+r.p.col+"'><span class='m'>"+md[i]+"</span><span style='flex:1'>"+esc(r.p.n)+(r.p.alive?"":" <span class='mut'>(out)</span>")+"</span><b>"+r.c+" regions"+(r.b?" <span style='color:#facc15'>+"+r.b+" 🕵️</span>":"")+"</b></div>"}).join("")+msEnd()+
   "<div class='card' style='margin-top:10px'><div class='rw'><span>Score</span><b>"+fmt(score)+"</b></div><div class='rw'><span>Correct answers</span><b>"+G.st.cor+"/"+G.st.ans+"</b></div><div class='rw'><span>Regions conquered</span><b>"+G.st.conq+"</b></div><div class='rw'><span>En uzun seri</span><b>"+G.st.sbest+"</b></div><div class='rw' style='border:0'><span>XP earned</span><b style='color:var(--acc)'>+"+xp+"</b></div></div>"+
   (l1>l0?"<p style='text-align:center;font-weight:700'>⬆️ Level up: "+l1+" · "+title(l1)+"</p>"+(function(){var u=[];for(var x=l0+1;x<=l1;x++)u=u.concat(unlockedAt(x));return u.length?"<p style='text-align:center'>🎨 Unlocked: "+u.join(", ")+"</p>":""})():"")+
-  (nb.length?"<p style='text-align:center'>Yeni rozet: "+nb.map(function(b){return b[1]+" "+b[2]}).join(", ")+"</p>":"")+
+  (nb.length?"<p style='text-align:center'>New badge: "+nb.map(function(b){return b[1]+" "+b[2]}).join(", ")+"</p>":"")+
   (P.mem!=null&&!lqDone()?"<button class='btn' id='eMem' style='width:100%;margin-top:8px;background:#0e7490'>📝 Bugünün Memleket Sınavı seni bekliyor</button>":P.mem==null?"<button class='btn' id='eMem' style='width:100%;margin-top:8px;background:#0e7490'>🏠 Memleketini seç, iline puan kazandır</button>":"")+
   (xp>0?"<button class='btn' id='eX2' style='width:100%;margin-top:8px;background:#7c3aed'>🎬 Watch an ad to double your XP (+"+xp+")</button>":"")+
   "<div class='act' style='margin-top:10px'><button class='btn' id='eHome'>Main menu</button><button class='btn p' id='eAgain'>"+(G.sefer?(place===1&&G.sefer<8?"Next stage ▶":"Tekrar dene"):G.daily?"Normal match":"Tekrar oyna")+"</button></div>"+(G.daily?"<p class='mut' style='text-align:center;font-size:12px'>Yeni harita "+untilTxt()+" sonra</p>":"")+
@@ -1226,7 +1226,7 @@ function streakGift(n){var g=null;if(n===3){P.jk++;g="🃏 +1 joker"}else if(n>0
   if(g)setTimeout(function(){toast("🔥 "+n+" günlük seri! Ödül: "+g)},900)}
 function streakInfo(){var n=P.dayStreak||0,nx=n<3?3:Math.ceil((n+1)/7)*7;
   modal("<button class='x' data-x='mOv'>✕</button><h3>🔥 Day streak</h3><div style='text-align:center;font-size:52px;font-weight:800;color:#f97316'>"+n+"</div><p style='text-align:center;margin-top:-4px' class='mut'>days in a row · longest: "+Math.max(P.dayBest||0,n)+"</p>"+
-  "<div class='card'><div class='rw'><span>Day 3</span><b>🃏 +1 joker</b></div><div class='rw'><span>Every 7 days</span><b>🎁 Golden box</b></div><div class='rw' style='border:0'><span>Next reward</span><b>"+nx+". gün</b></div></div>"+
+  "<div class='card'><div class='rw'><span>Day 3</span><b>🃏 +1 joker</b></div><div class='rw'><span>Every 7 days</span><b>🎁 Golden box</b></div><div class='rw' style='border:0'><span>Next reward</span><b>"+"Day "+nx+"</b></div></div>"+
   "<p class='mut' style='font-size:13px'>Play at least one match every day. If you skip a day the streak resets.</p>")}
 
 /* ---------- bildirimler (telefonun kendi hatırlatıcısı, sunucu yok) ---------- */
@@ -1404,18 +1404,18 @@ function heroMap(){var e=$("heroMap");if(!e||e.firstChild)return;var pal=["#3b82
 
 /* ---------- bot sözleri ---------- */
 var LINES={
- atk:["This region will be mine!","Ready? 😏","Your space is shrinking!","Let's see if you know this one!","My turn, step aside!","This border feels too small for me.","Geliyorum! ⚔️"],
- atkHuman:["You've grown too big, it's your turn!","Seni izliyordum 👀","Bu soruyu bilemezsin bence 😄","Come on, show what you've got!"],
- cap:["One more region! 🎉","Thanks, nice region 😄","Keep it up!","Kolay oldu!","Flag planted 🚩"],
- capHit:["Ah, kalem! 😱","Don't touch my capital!","This is getting serious…","The walls are shaking!"],
+ atk:["This region will be mine!","Ready? 😏","Your space is shrinking!","Let's see if you know this one!","My turn, step aside!","This border feels too small for me.","Here I come! ⚔️"],
+ atkHuman:["You've grown too big, it's your turn!","I've been watching you 👀","You won't know this one 😄","Come on, show what you've got!"],
+ cap:["One more region! 🎉","Thanks, nice region 😄","Keep it up!","Easy!","Flag planted 🚩"],
+ capHit:["Oh no! 😱","Don't touch my capital!","This is getting serious…","The walls are shaking!"],
  capWin:["The capital has fallen! 👑","A historic victory!","All the land is mine!"],
- def:["You shall not pass! 🛡️","Solid pen!","Next time 😉","You weren't even close!","This place is a fortress!"],
- lose:["Luck wasn't on your side…","I'll take it back! 😤","Bunu not ettim.","Hmm, bilemedim 🤔","Daha bitmedi!"],
+ def:["You shall not pass! 🛡️","Solid defence!","Next time 😉","You weren't even close!","This place is a fortress!"],
+ lose:["Luck wasn't on your side…","I'll take it back! 😤","Noted that.","Hmm, didn't know 🤔","It's not over!"],
  fail:["Not this time…","So close!","Next round 😤","Hmm, not so easy."],
  allyYes:["Deal! 🤝","OK, I've got your back","We're stronger together!","Fine, but I'm watching you 😏"],
  allyNo:["Nah, I'll go it alone","I don't trust you 🤨","I don't think so!","Maybe another time…"],
  betray:["Sorry, business is business 😈","Surprise! 🗡️","Alliance? What alliance? 😏"],
- betrayed:["TRAITOR! 😡","I'll never forget this!","Arkadan vurdun ha!"],
+ betrayed:["TRAITOR! 😡","I'll never forget this!","You stabbed me in the back!"],
  elim:["Good game… 🏳️","See you next match!","I want a rematch!"]};
 var BUBT={};
 function say(pi,txt){if(!G||!G.pl[pi]||!G.pl[pi].bot||!txt)return;var card=$("plBar").children[pi];if(!card)return;var r=card.getBoundingClientRect();

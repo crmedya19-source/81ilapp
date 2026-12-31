@@ -287,7 +287,7 @@ button.pill{border:0;color:inherit;font:inherit}
 .mini{display:flex;gap:8px;margin:12px 0}
 .chipb{flex:1;min-width:0;display:flex;align-items:center;gap:8px;padding:10px;border-radius:16px;background:var(--bg2);border:0;color:var(--tx);font:inherit;text-align:left}
 .chipb>span:first-child{font-size:20px}
-.chipb b{display:block;font-size:13px}.chipb small{display:block;font-size:11px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chipb b{display:block;font-size:13px}.chipb small{display:block;font-size:10.5px;line-height:1.25;color:var(--mut);white-space:normal;overflow-wrap:anywhere}
 .chipb[hidden]{display:none}
 .resr{border-radius:16px;margin-top:10px;border:1px solid #facc1555}
 #home .dly{margin-top:0}
@@ -303,7 +303,7 @@ button.pill{border:0;color:inherit;font:inherit}
     <div class="pill" title="Joker">🃏 <b id="hJk">0</b></div><button class="pill" id="bHBox" title="Kutularım">🎁 <b id="hBox">0</b></button><button class="pill" id="bStreak" title="Gün serisi">🔥 <b id="hStreak">0</b></button>
   </div>
   <div class="hero"><div class="mapbg" id="heroMap"></div>
-    <div class="logo"><h1>Bilgi Savaşı</h1><div class="s">Bil, saldır, Türkiye'yi fethet</div></div>
+    <div class="logo"><h1>Bilgi Savaşı</h1><div class="s">Bil, saldır, Türkiye'yi ele geçir</div></div>
     <button class="btn p big" id="bPlay">⚔️ Oyna</button>
     <button class="opt" id="bOpt"><span id="optTxt">Orta · 12 tur</span> <span class="chev">⌄</span></button>
   </div>
@@ -987,8 +987,8 @@ function endGame(){if(G.over)return;G.over=true;gClear();clearTg();$("bnr").clas
   "<div class='act' style='margin-top:10px'><button class='btn' id='eHome'>Ana menü</button><button class='btn p' id='eAgain'>"+(G.sefer?(place===1&&G.sefer<8?"Sonraki bölüm ▶":"Tekrar dene"):G.daily?"Normal maç":"Tekrar oyna")+"</button></div>"+(G.daily?"<p class='mut' style='text-align:center;font-size:12px'>Yeni harita "+untilTxt()+" sonra</p>":"")+
   "<button class='btn' id='eShare' style='width:100%;margin-top:8px'>📤 Sonucu paylaş</button>"+(G.rep.length?"<button class='btn' id='eRep' style='width:100%;margin-top:8px'>⚑ İşaretlediğin soruları bildir ("+G.rep.length+")</button>":"");
   var __showRes=function(){if(__showRes.d)return;__showRes.d=1;$("bubL").innerHTML="";$("toast").classList.remove("on");modal(h);$("eHome").onclick=function(){close("mOv");adInter(goHome)};
-   if($("eX2")){var xx=xp;$("eX2").onclick=function(){var b=this;adReward(function(ok){if(!ok)return;P.xp+=xx;saveP();checkBadges();b.disabled=true;b.textContent="✓ +"+xx+" XP eklendi";toast("⭐ +"+xx+" XP")})}}var gs=G.sefer,pw=place===1,grm=G.room;$("eAgain").onclick=function(){close("mOv");if(grm&&RM){goHome();rmLobby();return}adInter(function(){if(gs){newGame("sefer",pw&&gs<8?gs:gs-1)}else newGame()})};if(grm){$("eAgain").textContent=RM?"Odaya dön":"Tekrar oyna";$("eHome").onclick=function(){close("mOv");rmQuit();goHome()}}
-   if(gs){var eh=$("eHome");eh.textContent="Sefer haritası";eh.onclick=function(){close("mOv");goHome();renderSefer()}}
+   if($("eX2")){var xx=xp;$("eX2").onclick=function(){var b=this;adReward(function(ok){if(!ok)return;P.xp+=xx;saveP();checkBadges();b.disabled=true;b.textContent="✓ +"+xx+" XP eklendi";toast("⭐ +"+xx+" XP")})}}var gs=G.sefer,pw=place===1,grm=G.room;$("eAgain").onclick=function(){close("mOv");if(grm&&RM){adInter(function(){goHome();rmLobby()});return}adInter(function(){if(gs){newGame("sefer",pw&&gs<8?gs:gs-1)}else newGame()})};if(grm){$("eAgain").textContent=RM?"Odaya dön":"Tekrar oyna";$("eHome").onclick=function(){close("mOv");adInter(function(){rmQuit();goHome()})}}
+   if(gs){var eh=$("eHome");eh.textContent="Sefer haritası";eh.onclick=function(){close("mOv");adInter(function(){goHome();renderSefer()})}}
    if($("eRep"))$("eRep").onclick=reportFlow;
    if($("eMem")){$("eMem").onclick=function(){renderLig()}}
    var dly=G.daily,shr=dly?dailyShareTxt({pl:place,s:score,c:mine.c,cor:G.st.cor,ans:G.st.ans,em:regEmoji()}):null;
@@ -1084,7 +1084,7 @@ var TT=null;function toast(t){var e=$("toast");e.textContent=t;e.classList.add("
 function goHome(){if(G&&!G.over&&!G.client)gClear();G=null;ME=0;RNG=Math.random;$("bubL").innerHTML="";$("bnr").classList.remove("on");$("toast").classList.remove("on");show("home");renderHome()}
 function renderHome(){setTimeout(function(){try{frHome()}catch(e){}},0);setTimeout(function(){try{heroMap();unlRender()}catch(e){}},0);var l=lvOf(P.xp),b=lvBase(l),n=lvBase(l+1);$("hLv").textContent=l;$("hLv").title=myAv();$("hTitle").textContent=title(l);$("hXp").textContent=fmt(P.xp-b)+" / "+fmt(n-b)+" XP";
   $("hBar").style.width=((P.xp-b)/(n-b)*100)+"%";$("hJk").textContent=P.jk;$("hStreak").textContent=P.dayStreak;
-  segSet("sDiff",SET.diff);segSet("sLen",SET.len);renderDaily();try{renderTrap()}catch(e){}optTxt();$("adS").textContent="+1 joker · bugün "+Math.max(0,adDayLeft())+" hak kaldı";$("ligS").innerHTML=P.mem==null?"Memleketini seç, iline puan kazandır":lqDone()?"Bugünün sınavı: "+P.lq.s+"/100 ✓":"<b style='color:var(--acc)'>📝 Bugünün 10 sorusu hazır</b>";var S=P.sefer||{},n=Object.keys(S).length;$("sfP").textContent=n?"· "+Math.min(n,8)+"/8 bölge":""}
+  segSet("sDiff",SET.diff);segSet("sLen",SET.len);renderDaily();try{renderTrap()}catch(e){}optTxt();$("adS").textContent="+1 joker · "+Math.max(0,adDayLeft())+" hak";$("ligS").innerHTML=P.mem==null?"Memleketini seç, iline puan kazandır":lqDone()?"Bugünün sınavı: "+P.lq.s+"/100 ✓":"<b style='color:var(--acc)'>📝 Bugünün 10 sorusu hazır</b>";var S=P.sefer||{},n=Object.keys(S).length;$("sfP").textContent=n?"· "+Math.min(n,8)+"/8 bölge":""}
 /* ---------- günün tuzak sorusu ---------- */
 var TRAP=[
 ["Avustralya'nın başkenti neresidir?","Canberra","Sidney","Melbourne","Brisbane","En büyük şehir Sidney, ama başkent Canberra'dır."],
@@ -1191,7 +1191,7 @@ var gameCnt=0;
 // ADTEST: telefona kurulan deneme APK'sında true (derleme ayarlar) → Google test reklamları; Play sürümünde gerçek reklamlar
 var ADTEST=false;
 var AD=ADTEST?{ban:"ca-app-pub-3940256099942544/9214589741",rew:"ca-app-pub-3940256099942544/5224354917",int:"ca-app-pub-3940256099942544/1033173712",
-  plg:null,ready:false,lastInt:Date.now(),lastRew:0,sinceInt:0,busy:false}:{ban:"ca-app-pub-6585740970632503/5051779919",rew:"ca-app-pub-6585740970632503/7014552092",int:"ca-app-pub-6585740970632503/8631932276",plg:null,ready:false,lastInt:Date.now(),lastRew:0,sinceInt:0,busy:false};
+  plg:null,ready:false,lastInt:0,lastRew:0,sinceInt:0,busy:false}:{ban:"ca-app-pub-6585740970632503/5051779919",rew:"ca-app-pub-6585740970632503/7014552092",int:"ca-app-pub-6585740970632503/8631932276",plg:null,ready:false,lastInt:0,lastRew:0,sinceInt:0,busy:false};
 (async function(){if(!NAT){setTimeout(function(){if($("home").classList.contains("on"))banOn()},400);return}try{var A=window.Capacitor.Plugins.AdMob;if(!A)return;AD.plg=A;await A.initialize({});try{var ci=await A.requestConsentInfo();if(ci&&ci.isConsentFormAvailable&&ci.status==="REQUIRED")await A.showConsentForm()}catch(e){}AD.ready=true;adPrep("rew");adPrep("int");
   try{A.addListener("bannerAdSizeChanged",function(i){var h=+(i&&i.height)||0;if(h>140)h=Math.round(h/(window.devicePixelRatio||1));adH(AD.banOn?h:0)});A.addListener("bannerAdFailedToLoad",function(){adH(0)})}catch(e){}
   if($("home").classList.contains("on"))banOn()}catch(e){}})();
@@ -1209,7 +1209,7 @@ function adReward(cb){if(AD.busy)return;AD.busy=true;var fin=function(ok){AD.bus
   Promise.all([AD.plg.addListener("onRewardedVideoAdReward",function(){got=true}),AD.plg.addListener("onRewardedVideoAdDismissed",function(){off();adPrep("rew");fin(got)}),AD.plg.addListener("onRewardedVideoAdFailedToShow",function(){off();adPrep("rew");fin(false)})]).then(function(r){hs=r;
     return AD.plg.showRewardVideoAd()}).then(function(rw){if(rw&&rw.amount!=null)got=true}).catch(function(){off();adPrep("rew");toast("Şu an reklam yok, biraz sonra dene");fin(false)})}
 function adInter(cb){gameCnt++;AD.sinceInt++;var now=Date.now();
-  if(P.games<3||AD.sinceInt<2||now-AD.lastInt<180000||now-AD.lastRew<120000){cb();return}
+  if(!P.adSeen){P.adSeen=1;saveP();cb();return}if(now-AD.lastInt<150000||now-AD.lastRew<120000){cb();return}
   AD.sinceInt=0;AD.lastInt=now;if(!AD.ready){cb();return}
   var done=false,h=null;function fin(){if(done)return;done=true;try{h&&h.remove()}catch(e){}adPrep("int");cb()}
   AD.plg.addListener("onInterstitialAdDismissed",fin).then(function(x){h=x;return AD.plg.showInterstitial()}).catch(fin);setTimeout(fin,60000)}
@@ -1307,10 +1307,10 @@ async function mqStart(){dayTick();var Q=mqPick();if(Q.length<10){toast("Soru bu
     try{if(DB&&UID&&!inClaude()){await DB.collection("meydan").doc(c).set({u:UID,ad:String(nmF(P.nick)||"Oyuncu").slice(0,16),il:P.mem==null?-1:P.mem,q:Q.map(qid),s:sc,a:ans,at:Date.now()});ok=true}}catch(e){console.warn(e)}
     if(!ok){modal("<h3>⚔️ "+sc+" puan</h3><p>Meydan okuma kaydedilemedi, internet bağlantını kontrol edip tekrar dene.</p><div class='act'><button class='btn p' data-x='mOv'>Tamam</button></div>");return}
     mqSave(c,sc,1);qev&&qev("play");
-    modal("<h3 style='text-align:center'>⚔️ Meydan okuma hazır!</h3><div style='text-align:center;font-size:44px;font-weight:800;color:var(--acc)'>"+sc+"<span style='font-size:18px;color:var(--mut)'>/150</span></div><p style='text-align:center;font-size:20px;letter-spacing:2px'>"+mqEm(ans)+"</p>"+
+    adInter(function(){modal("<h3 style='text-align:center'>⚔️ Meydan okuma hazır!</h3><div style='text-align:center;font-size:44px;font-weight:800;color:var(--acc)'>"+sc+"<span style='font-size:18px;color:var(--mut)'>/150</span></div><p style='text-align:center;font-size:20px;letter-spacing:2px'>"+mqEm(ans)+"</p>"+
       "<p style='text-align:center'>Kodun: <b style='letter-spacing:4px;font-size:22px;color:var(--acc)'>"+c+"</b></p><p class='mut' style='text-align:center;font-size:13px'>Linki arkadaşlarına gönder. Kim katılırsa skoru burada görünür.</p>"+
       "<div class='act'><button class='btn' id='mqR'>Sonuçlar</button><button class='btn p' id='mqS'>📤 Arkadaşına gönder</button></div>");
-    $("mqS").onclick=function(){share(mqShareTxt(c,sc,ans))};$("mqR").onclick=function(){mqShow(c)}})}
+    $("mqS").onclick=function(){share(mqShareTxt(c,sc,ans))};$("mqR").onclick=function(){mqShow(c)}})})}
 async function mqGet(c){await CLOUD;if(!DB||inClaude())return null;try{var d=await DB.collection("meydan").doc(c).get();return d.exists?d.data():null}catch(e){return null}}
 async function mqJoin(c){modal("<p style='text-align:center'>Meydan okuma yükleniyor<span class='dotl'><span>.</span><span>.</span><span>.</span></span></p>");var m=await mqGet(c);
   if(!m){modal("<button class='x' data-x='mOv'>✕</button><h3>Bulunamadı</h3><p>Bu kodla bir meydan okuma yok ya da internet bağlantısı yok. Kodu kontrol et.</p>");return}
@@ -1895,11 +1895,11 @@ function lqStart2(){dayTick();var Q=lqSet(),k=0,sc=0,ans=[],T=15,tick=null;
   function end(){delete P.lq.run;P.lq.s=sc;saveP();spAdd("s",sc/2);try{renderHome()}catch(e){}qev&&qev("play");
     if(sc>=80)CF.burst(120,["#facc15","#22c55e","#3b82f6"]);
     var em=ans.map(function(a){return a?"🟩":"🟥"}).join("");
-    modal("<h3 style='text-align:center'>📝 Sınav bitti!</h3><div style='text-align:center;font-size:44px;font-weight:800;color:var(--acc)'>"+sc+"<span style='font-size:18px;color:var(--mut)'>/100</span></div>"+
+    adInter(function(){modal("<h3 style='text-align:center'>📝 Sınav bitti!</h3><div style='text-align:center;font-size:44px;font-weight:800;color:var(--acc)'>"+sc+"<span style='font-size:18px;color:var(--mut)'>/100</span></div>"+
       "<p style='text-align:center;font-size:20px;letter-spacing:2px;margin:6px 0'>"+em+"</p><p style='text-align:center'>🏠 "+(DERNEK?"<b>+"+(sc/2)+"</b> savaş puanı "+esc(drN(P.mem))+"'ne yazıldı":"<b>+"+sc+"</b> puan "+esc(IL[P.mem].n)+" hanesine yazıldı")+"</p>"+
       "<div class='act'><button class='btn' id='lqSh'>📤 Paylaş</button><button class='btn p' id='lqLig'>🏆 Sıralamaya bak</button></div>");
     $("lqSh").onclick=function(){share("🏠 Memleket Sınavı "+lqDay().split("-").reverse().join(".")+"\n"+IL[P.mem].n+" için "+sc+"/100\n"+em+"\nSen de memleketin için yarış! Bilgi Savaşı")};
-    $("lqLig").onclick=function(){if(DERNEK)drOpen("pano");else renderLig()}}
+    $("lqLig").onclick=function(){if(DERNEK)drOpen("pano");else renderLig()}})}
   show()}
 
 /* ---------- davet et kazan ---------- */
@@ -2133,7 +2133,7 @@ function memCanFix(){if(!DERNEK)return true;return P.mem==null||(!P.memFix&&NOW(
 function drHome(){try{resRow()}catch(x){}var e=$("ligS"),t=$("drT");if(!DERNEK){try{$("bLig").querySelector(".ic").textContent="🏠"}catch(x){}if(t)t.textContent="Memleket Ligi";if(e)e.innerHTML=P.mem==null?"İlini seç, puan topla":esc(IL[P.mem].n)+" için puan topla"+(lqDone()?" · sınav ✓":" · 📝 günün sınavı seni bekliyor");e=null;t=null}if(t)t.textContent=P.mem!=null?drN(P.mem):"Derneğim";
   if(e){if(P.mem==null)e.textContent="Memleketini seç, derneğine katıl";else{var n=wkN(),now=NOW(),k=kurT0(n),tot=spTot(spDay());
     e.innerHTML=(now>=k-LOBBY&&now<kurEnd(n)?"<b style='color:#f87171'>🔴 Kurultay şimdi! Katıl</b>":"Bugün <b style='color:var(--acc)'>"+tot+"/100</b> savaş puanı"+(now<voteEnd(n)?" · 🗳️ savaş oylaması açık":""))}}
-  var b=$("bBox");if(b){var c=boxCount();b.hidden=!c;$("boxS").textContent=c+" kutun var, aç!"}var hb=$("hBox");if(hb)hb.textContent=boxCount()}
+  var b=$("bBox");if(b){var c=boxCount();b.hidden=!c;$("boxS").textContent=c+" kutu · aç!"}var hb=$("hBox");if(hb)hb.textContent=boxCount()}
 
 /* ---------- dernek ekranı ---------- */
 var DTAB="pano";

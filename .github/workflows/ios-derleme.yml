@@ -1,0 +1,42 @@
+name: iOS derleme denemesi
+on:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Dosyaları yerleştir
+        run: |
+          mkdir -p www resources
+          cp index.html www/index.html
+          cp icon.png resources/icon.png
+          cp splash.png resources/splash.png
+      - name: Paketleri kur
+        run: |
+          npm install --legacy-peer-deps
+          npm install --legacy-peer-deps @capacitor/ios@^8.0.0
+      - name: iOS projesini oluştur
+        run: npx cap add ios
+      - name: Simgeler
+        run: npx @capacitor/assets generate --ios --iconBackgroundColor '#0f172a' --splashBackgroundColor '#0f172a' || echo "simge üretilemedi"
+      - name: Senkronize et
+        run: npx cap sync ios
+      - name: Deneme AdMob kimliği (sadece derleme denemesi için Google test kimliği)
+        run: |
+          P=ios/App/App/Info.plist
+          /usr/libexec/PlistBuddy -c "Add :GADApplicationIdentifier string ca-app-pub-3940256099942544~1458002511" $P || true
+          plutil -p $P | head -40
+      - name: Derle (imzasız, simülatör)
+        run: |
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | tail -60
+      - name: Çıktıyı paketle
+        run: |
+          cd build/Build/Products/Debug-iphonesimulator && zip -qr "$GITHUB_WORKSPACE/BilgiSavasi-simulator.zip" App.app
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ios-simulator-app
+          path: BilgiSavasi-simulator.zip

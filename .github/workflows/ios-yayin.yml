@@ -67,7 +67,6 @@ jobs:
           <key>aps-environment</key><string>production</string>
           </dict></plist>
           EOF
-          sed -i 's/^          //' ios/App/App/App.entitlements
       - name: API anahtarını yaz
         env:
           P8: ${{ secrets.ASC_KEY_P8 }}
@@ -103,7 +102,6 @@ jobs:
           <key>signingStyle</key><string>automatic</string>
           </dict></plist>
           EOF
-          sed -i 's/^          //' $RUNNER_TEMP/export.plist
           xcodebuild -exportArchive -archivePath $RUNNER_TEMP/App.xcarchive -exportPath $RUNNER_TEMP/out -exportOptionsPlist $RUNNER_TEMP/export.plist \
             -allowProvisioningUpdates -authenticationKeyPath ~/private_keys/AuthKey_$KID.p8 -authenticationKeyID $KID -authenticationKeyIssuerID $ISS | tail -30
       - name: Anahtarı temizle

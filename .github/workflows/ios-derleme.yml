@@ -25,11 +25,18 @@ jobs:
         run: npx @capacitor/assets generate --ios --iconBackgroundColor '#0f172a' --splashBackgroundColor '#0f172a' || echo "simge üretilemedi"
       - name: Senkronize et
         run: npx cap sync ios
-      - name: Deneme AdMob kimliği (sadece derleme denemesi için Google test kimliği)
+      - name: Info.plist ayarları (AdMob kimliği, reklam izni, SKAdNetwork)
+        env:
+          IOS_ADMOB_ID: ${{ vars.IOS_ADMOB_APP_ID || 'ca-app-pub-3940256099942544~1458002511' }}
         run: |
           P=ios/App/App/Info.plist
-          /usr/libexec/PlistBuddy -c "Add :GADApplicationIdentifier string ca-app-pub-3940256099942544~1458002511" $P || true
-          plutil -p $P | head -40
+          /usr/libexec/PlistBuddy -c "Add :GADApplicationIdentifier string $IOS_ADMOB_ID" $P || true
+          /usr/libexec/PlistBuddy -c "Add :NSUserTrackingUsageDescription string Sana daha uygun reklamlar göstermek için kullanılır. İstersen reddedebilirsin, oyun aynı şekilde çalışır." $P || true
+          /usr/libexec/PlistBuddy -c "Add :SKAdNetworkItems array" $P || true
+          /usr/libexec/PlistBuddy -c "Add :SKAdNetworkItems:0 dict" $P || true
+          /usr/libexec/PlistBuddy -c "Add :SKAdNetworkItems:0:SKAdNetworkIdentifier string cstr6suwn9.skadnetwork" $P || true
+          /usr/libexec/PlistBuddy -c "Add :ITSAppUsesNonExemptEncryption bool false" $P || true
+          plutil -p $P | head -60
       - name: Derle (imzasız, simülatör)
         run: |
           xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | tail -60

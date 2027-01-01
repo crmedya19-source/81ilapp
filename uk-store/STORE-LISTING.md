@@ -25,7 +25,7 @@ WHAT YOU GET
 • Smart computer rivals, alliances and secret missions
 • Map of the Day: everyone starts from the same place
 • Daily quests, badges, levels and avatars
-• Plays offline. No sign-in, no ads, no tracking.
+• Plays offline. No sign-in needed. Contains ads.
 
 Think you know Britain? Prove it.
 
@@ -39,11 +39,11 @@ Think you know Britain? Prove it.
 
 ## App content
 - **Privacy policy:** URL above
-- **Ads:** No, the app contains no ads
+- **Ads:** YES, the app contains ads (Google AdMob)
 - **App access:** All functionality is available without special access
 - **Target audience:** 13 and over (not designed for children)
 - **News app:** No   |   **Government app:** No   |   **Financial features:** None   |   **Health features:** None
-- **COVID-19 / contact tracing:** No   |   **Advertising ID:** No (answer "No" – the app does not use it)
+- **COVID-19 / contact tracing:** No   |   **Advertising ID:** YES (used by Google AdMob for advertising)
 - **Account deletion:** not applicable, the app has no accounts
 
 ## Content rating questionnaire (IARC) – suggested answers
@@ -54,16 +54,11 @@ Think you know Britain? Prove it.
 - Expected result: Everyone / PEGI 3 (maybe Everyone 10+ if you flagged cartoon violence)
 
 ## Data safety form
-- Does your app collect or share any of the required user data types? **No**
-- Is all of the user data collected by your app encrypted in transit? (not shown when nothing is collected)
-- Data deletion: not applicable
-Everything (progress, settings, nickname) stays on the device and is never sent anywhere. The app has no analytics, ad or social SDKs.
-
-## Release
-- Package: com.il81.uk
-- Upload the signed AAB (GitHub Releases → uk-aab → knowledge-war-uk.aab)
-- Use Play App Signing (default)
-- Note: if your developer account is a personal account created after Nov 2023, a new app also needs closed testing with 12 testers for 14 days before production access.
+- Does your app collect or share any of the required user data types? **Yes**
+- Data type: **Device or other IDs > Advertising ID** → Collected: Yes | Shared: Yes (Google AdMob) | Purpose: Advertising or marketing | Optional: No
+- Is all of the user data collected by your app encrypted in transit? **Yes**
+- Can users request that data be deleted? Not applicable (nothing is stored by us; progress stays on the device)
+- Everything else (progress, settings, nickname) stays on the device and is never sent anywhere.
 
 ## Play Console declarations (ads added)
 - App content > Ads: **Yes, my app contains ads**

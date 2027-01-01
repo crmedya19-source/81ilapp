@@ -64,3 +64,10 @@ Everything (progress, settings, nickname) stays on the device and is never sent 
 - Upload the signed AAB (GitHub Releases → uk-aab → knowledge-war-uk.aab)
 - Use Play App Signing (default)
 - Note: if your developer account is a personal account created after Nov 2023, a new app also needs closed testing with 12 testers for 14 days before production access.
+
+## Play Console declarations (ads added)
+- App content > Ads: **Yes, my app contains ads**
+- Data safety: Advertising ID collected, shared with Google AdMob (advertising); no other data collected. Data is encrypted in transit.
+- Target audience: **13+** (do not choose under-13 groups).
+- Privacy policy URL: https://crmedya19-source.github.io/81ilapp/site/uk/privacy.html
+- Note: the build currently uses Google test ads. Before production: create the UK app in AdMob, set repo variable UK_ADMOB_APP_ID, replace UK_* unit IDs and set ADTEST=false in site/uk/index.html, then set up the UMP consent message in AdMob (Privacy & messaging).

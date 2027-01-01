@@ -1188,9 +1188,9 @@ var gameCnt=0;
 /* ---------- reklamlar: sadece ödüllü + geçiş videosu, banner yok ---------- */
 // APK'da Google AdMob (@capacitor-community/admob). Bilgi Savaşı AdMob birimleri.
 // ADTEST: telefona kurulan deneme APK'sında true (derleme ayarlar) → Google test reklamları; Play sürümünde gerçek reklamlar
-var ADTEST=false;
+var ADTEST=true; /* UK: Google test ads until real UK AdMob IDs are added; then set false and fill the UK_* ids below */
 var AD=ADTEST?{ban:"ca-app-pub-3940256099942544/9214589741",rew:"ca-app-pub-3940256099942544/5224354917",int:"ca-app-pub-3940256099942544/1033173712",
-  plg:null,ready:false,lastInt:Date.now(),lastRew:0,sinceInt:0,busy:false}:{ban:"ca-app-pub-6585740970632503/5051779919",rew:"ca-app-pub-6585740970632503/7014552092",int:"ca-app-pub-6585740970632503/8631932276",plg:null,ready:false,lastInt:Date.now(),lastRew:0,sinceInt:0,busy:false};
+  plg:null,ready:false,lastInt:0,lastRew:0,sinceInt:0,busy:false}:{ban:"UK_BANNER_ID",rew:"UK_REWARDED_ID",int:"UK_INTERSTITIAL_ID",plg:null,ready:false,lastInt:0,lastRew:0,sinceInt:0,busy:false};
 (async function(){if(!NAT){setTimeout(function(){if($("home").classList.contains("on"))banOn()},400);return}try{var A=window.Capacitor.Plugins.AdMob;if(!A)return;AD.plg=A;await A.initialize({});try{var ci=await A.requestConsentInfo();if(ci&&ci.isConsentFormAvailable&&ci.status==="REQUIRED")await A.showConsentForm()}catch(e){}AD.ready=true;adPrep("rew");adPrep("int");
   try{A.addListener("bannerAdSizeChanged",function(i){var h=+(i&&i.height)||0;if(h>140)h=Math.round(h/(window.devicePixelRatio||1));adH(AD.banOn?h:0)});A.addListener("bannerAdFailedToLoad",function(){adH(0)})}catch(e){}
   if($("home").classList.contains("on"))banOn()}catch(e){}})();
@@ -1208,7 +1208,7 @@ function adReward(cb){if(AD.busy)return;AD.busy=true;var fin=function(ok){AD.bus
   Promise.all([AD.plg.addListener("onRewardedVideoAdReward",function(){got=true}),AD.plg.addListener("onRewardedVideoAdDismissed",function(){off();adPrep("rew");fin(got)}),AD.plg.addListener("onRewardedVideoAdFailedToShow",function(){off();adPrep("rew");fin(false)})]).then(function(r){hs=r;
     return AD.plg.showRewardVideoAd()}).then(function(rw){if(rw&&rw.amount!=null)got=true}).catch(function(){off();adPrep("rew");toast("No ad available, try later");fin(false)})}
 function adInter(cb){gameCnt++;AD.sinceInt++;var now=Date.now();
-  if(P.games<3||AD.sinceInt<2||now-AD.lastInt<180000||now-AD.lastRew<120000){cb();return}
+  if(!P.adSeen){P.adSeen=1;saveP();cb();return}if(now-AD.lastInt<150000||now-AD.lastRew<120000){cb();return}
   AD.sinceInt=0;AD.lastInt=now;if(!AD.ready){cb();return}
   var done=false,h=null;function fin(){if(done)return;done=true;try{h&&h.remove()}catch(e){}adPrep("int");cb()}
   AD.plg.addListener("onInterstitialAdDismissed",fin).then(function(x){h=x;return AD.plg.showInterstitial()}).catch(fin);setTimeout(fin,60000)}

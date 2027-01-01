@@ -87,14 +87,32 @@ jobs:
       - name: Arşivle
         env:
           TEAM: ${{ vars.APPLE_TEAM_ID }}
+          RUN: ${{ github.run_number }}
         run: |
           set -eo pipefail
+          python3 - <<'PY'
+          import re,os
+          p='ios/App/App.xcodeproj/project.pbxproj'
+          s=open(p).read()
+          add=('CODE_SIGN_STYLE = Manual; DEVELOPMENT_TEAM = %s; CODE_SIGN_IDENTITY = "Apple Distribution"; '
+               'PROVISIONING_PROFILE_SPECIFIER = "%s"; CODE_SIGN_ENTITLEMENTS = App/App.entitlements; '
+               'CURRENT_PROJECT_VERSION = %s; MARKETING_VERSION = 1.0.%s; ') % (os.environ['TEAM'],os.environ['PROFILE_NAME'],os.environ['RUN'],os.environ['RUN'])
+          n=0
+          def f(m):
+              global n
+              blk=m.group(0)
+              if 'PRODUCT_BUNDLE_IDENTIFIER = com.il81.oyun' in blk or 'PRODUCT_BUNDLE_IDENTIFIER = "com.il81.oyun' in blk:
+                  n+=1
+                  blk=re.sub(r'(CODE_SIGN_STYLE|DEVELOPMENT_TEAM|CODE_SIGN_IDENTITY|PROVISIONING_PROFILE_SPECIFIER|CODE_SIGN_ENTITLEMENTS|CURRENT_PROJECT_VERSION|MARKETING_VERSION)\s*=\s*[^;]*;','',blk)
+                  blk=blk.replace('buildSettings = {','buildSettings = { '+add,1)
+              return blk
+          s=re.sub(r'buildSettings = \{.*?\n\t\t\t\};',f,s,flags=re.S)
+          open(p,'w').write(s); print('patched blocks',n)
+          assert n>0
+          PY
           cd ios/App
           xcodebuild -project App.xcodeproj -scheme App -configuration Release -destination 'generic/platform=iOS' \
-            -archivePath $RUNNER_TEMP/App.xcarchive archive \
-            DEVELOPMENT_TEAM=$TEAM CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY="Apple Distribution" \
-            PROVISIONING_PROFILE_SPECIFIER="$PROFILE_NAME" CODE_SIGN_ENTITLEMENTS=App/App.entitlements \
-            CURRENT_PROJECT_VERSION=${{ github.run_number }} MARKETING_VERSION=1.0.${{ github.run_number }} 2>&1 | tail -60
+            -archivePath $RUNNER_TEMP/App.xcarchive archive 2>&1 | tail -60
       - name: IPA üret ve TestFlight'a yükle
         env:
           TEAM: ${{ vars.APPLE_TEAM_ID }}

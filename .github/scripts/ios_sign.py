@@ -42,7 +42,10 @@ cert = call("POST", "/v1/certificates", {"data": {"type": "certificates", "attri
 cid = cert["id"]; der = base64.b64decode(cert["attributes"]["certificateContent"]); open(d + "/dist.cer", "wb").write(der)
 sh("openssl", "x509", "-inform", "der", "-in", d + "/dist.cer", "-out", d + "/dist.pem")
 pw = uuid.uuid4().hex
-sh("openssl", "pkcs12", "-export", "-inkey", key, "-in", d + "/dist.pem", "-out", d + "/dist.p12", "-passout", "pass:" + pw)
+try:
+    sh("/usr/bin/openssl", "pkcs12", "-export", "-inkey", key, "-in", d + "/dist.pem", "-out", d + "/dist.p12", "-passout", "pass:" + pw)
+except Exception:
+    sh("openssl", "pkcs12", "-export", "-legacy", "-inkey", key, "-in", d + "/dist.pem", "-out", d + "/dist.p12", "-passout", "pass:" + pw)
 
 # 4) anahtar zinciri
 kc = os.path.expanduser("~/Library/Keychains/ci.keychain-db"); kpw = uuid.uuid4().hex

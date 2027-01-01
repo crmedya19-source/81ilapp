@@ -39,7 +39,9 @@ jobs:
         env:
           GSI: ${{ secrets.GOOGLE_SERVICE_INFO_B64 }}
         run: |
-          if [ -n "$GSI" ]; then echo "$GSI" | base64 -d > ios/App/App/GoogleService-Info.plist; echo "GoogleService-Info.plist eklendi"; else echo "GoogleService-Info.plist yok (bildirim ve Firebase girişi çalışmaz)"; fi
+          if [ -f ios-config/GoogleService-Info.plist ]; then cp ios-config/GoogleService-Info.plist ios/App/App/GoogleService-Info.plist; echo "GoogleService-Info.plist repodan eklendi";
+          elif [ -n "$GSI" ]; then echo "$GSI" | base64 -d > ios/App/App/GoogleService-Info.plist; echo "GoogleService-Info.plist secret'tan eklendi";
+          else echo "GoogleService-Info.plist yok (bildirim ve Firebase girişi çalışmaz)"; fi
       - name: Senkronize et
         run: npx cap sync ios
       - name: Info.plist ve yetkiler
@@ -53,6 +55,10 @@ jobs:
           /usr/libexec/PlistBuddy -c "Add :SKAdNetworkItems:0 dict" $P || true
           /usr/libexec/PlistBuddy -c "Add :SKAdNetworkItems:0:SKAdNetworkIdentifier string cstr6suwn9.skadnetwork" $P || true
           /usr/libexec/PlistBuddy -c "Add :ITSAppUsesNonExemptEncryption bool false" $P || true
+          /usr/libexec/PlistBuddy -c "Add :CFBundleURLTypes array" $P || true
+          /usr/libexec/PlistBuddy -c "Add :CFBundleURLTypes:0 dict" $P || true
+          /usr/libexec/PlistBuddy -c "Add :CFBundleURLTypes:0:CFBundleURLSchemes array" $P || true
+          /usr/libexec/PlistBuddy -c "Add :CFBundleURLTypes:0:CFBundleURLSchemes:0 string com.googleusercontent.apps.90014705022-5pua0ej0h8nnm9cb5mteoujl531ji9i8" $P || true
           cat > ios/App/App/App.entitlements <<'EOF'
           <?xml version="1.0" encoding="UTF-8"?>
           <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">

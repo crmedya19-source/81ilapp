@@ -1474,7 +1474,7 @@ function fbLoad(){if(FBP)return FBP;FBP=(async function(){if(!FB_CONFIG||!FB_CON
     var FO={uid:cr.user.uid,fs:firebase.firestore(),rt:firebase.database()};setTimeout(gBoot,1500);return FO}catch(e){console.warn("firebase",e);FBERR=(FBERR==="giriş"?"giriş: ":"yükleme: ")+((e&&(e.code||e.message))||e&&e.type||"bilinmiyor");return null}})();return FBP}
 /* ---------- Google ile giriş + bulut kaydı ---------- */
 var GWEB="90014705022-736iltqtgn8bicm6pgppdspbap5e35j0.apps.googleusercontent.com",GT=null;
-var GIOS=""; /* iOS Google client ID (from the Firebase iOS app) – empty: Apple-only sign-in on iPhone */
+var GIOS="90014705022-5pua0ej0h8nnm9cb5mteoujl531ji9i8.apps.googleusercontent.com"; /* iOS Google client ID (from the Firebase iOS app) – empty: Apple-only sign-in on iPhone */
 function isIOS(){try{return !!(window.Capacitor&&window.Capacitor.getPlatform&&window.Capacitor.getPlatform()==="ios")}catch(e){return false}}
 function gProv(){var u=gUser(),id=u&&u.providerData&&u.providerData[0]&&u.providerData[0].providerId;return id==="apple.com"?"apple":"google"}
 function slInit(SL){var o={};if(!isIOS()||GIOS){o.google={webClientId:GWEB,mode:"online"};if(isIOS()){o.google.iOSClientId=GIOS;o.google.iOSServerClientId=GWEB}}if(isIOS())o.apple={};return SL.initialize(o)}

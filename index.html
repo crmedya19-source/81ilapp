@@ -1192,7 +1192,7 @@ var gameCnt=0;
 var ADTEST=false;
 var AD=ADTEST?{ban:"ca-app-pub-3940256099942544/9214589741",rew:"ca-app-pub-3940256099942544/5224354917",int:"ca-app-pub-3940256099942544/1033173712",
   plg:null,ready:false,lastInt:0,lastRew:0,sinceInt:0,busy:false}:{ban:"ca-app-pub-6585740970632503/5051779919",rew:"ca-app-pub-6585740970632503/7014552092",int:"ca-app-pub-6585740970632503/8631932276",plg:null,ready:false,lastInt:0,lastRew:0,sinceInt:0,busy:false};
-(async function(){if(!NAT){setTimeout(function(){if($("home").classList.contains("on"))banOn()},400);return}try{var A=window.Capacitor.Plugins.AdMob;if(!A)return;AD.plg=A;if(isIOS()&&A.requestTrackingAuthorization)try{await A.requestTrackingAuthorization()}catch(e){}await A.initialize({});try{var ci=await A.requestConsentInfo();if(ci&&ci.isConsentFormAvailable&&ci.status==="REQUIRED")await A.showConsentForm()}catch(e){}AD.ready=true;adPrep("rew");adPrep("int");
+(async function(){if(!NAT){setTimeout(function(){if($("home").classList.contains("on"))banOn()},400);return}try{var A=window.Capacitor.Plugins.AdMob;if(!A)return;AD.plg=A;if(isIOS()&&A.requestTrackingAuthorization)try{await A.requestTrackingAuthorization()}catch(e){}await A.initialize({});try{var ci=await A.requestConsentInfo();if(ci&&ci.isConsentFormAvailable&&ci.status==="REQUIRED")await A.showConsentForm()}catch(e){}AD.ready=true;try{A.addListener("onInterstitialAdLoaded",function(){AD.intOk=1});A.addListener("onInterstitialAdFailedToLoad",function(){AD.intOk=0;setTimeout(function(){adPrep("int")},30000)});A.addListener("onRewardedVideoAdFailedToLoad",function(){setTimeout(function(){adPrep("rew")},30000)})}catch(e){}adPrep("rew");adPrep("int");
   try{A.addListener("bannerAdSizeChanged",function(i){var h=+(i&&i.height)||0;if(h>140)h=Math.round(h/(window.devicePixelRatio||1));adH(AD.banOn?h:0)});A.addListener("bannerAdFailedToLoad",function(){adH(0)})}catch(e){}
   if($("home").classList.contains("on"))banOn()}catch(e){}})();
 function adH(h){document.documentElement.style.setProperty("--adh",(h?h+6:0)+"px")}
@@ -1210,7 +1210,7 @@ function adReward(cb){if(AD.busy)return;AD.busy=true;var fin=function(ok){AD.bus
     return AD.plg.showRewardVideoAd()}).then(function(rw){if(rw&&rw.amount!=null)got=true}).catch(function(){off();adPrep("rew");toast("Şu an reklam yok, biraz sonra dene");fin(false)})}
 function adInter(cb){gameCnt++;AD.sinceInt++;var now=Date.now();
   if(!P.adSeen){P.adSeen=1;saveP();cb();return}if(now-AD.lastInt<150000||now-AD.lastRew<120000){cb();return}
-  AD.sinceInt=0;AD.lastInt=now;if(!AD.ready){cb();return}
+  if(!AD.ready){cb();return}if(!AD.intOk){adPrep("int");cb();return}AD.intOk=0;AD.sinceInt=0;AD.lastInt=now;
   var done=false,h=null;function fin(){if(done)return;done=true;try{h&&h.remove()}catch(e){}adPrep("int");cb()}
   AD.plg.addListener("onInterstitialAdDismissed",fin).then(function(x){h=x;return AD.plg.showInterstitial()}).catch(fin);setTimeout(fin,60000)}
 function adDayLeft(){var d=today();if(P.adD!==d){P.adD=d;P.adN=0}return 5-(P.adN||0)}

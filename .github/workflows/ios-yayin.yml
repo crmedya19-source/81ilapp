@@ -1,0 +1,105 @@
+name: iOS imzalı derleme ve TestFlight
+# Apple Developer hesabı aktif olunca çalışır. Gerekenler (GitHub > Settings > Secrets and variables > Actions):
+#   Secrets:   ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8 (App Store Connect API anahtarı, .p8 dosyasının içeriği)
+#   Variables: APPLE_TEAM_ID, IOS_ADMOB_APP_ID (gerçek iOS AdMob uygulama kimliği)
+#   Dosya:     GoogleService-Info.plist içeriği base64 olarak secret: GOOGLE_SERVICE_INFO_B64 (Firebase iOS uygulaması)
+on:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Gerekli anahtarlar var mı
+        env:
+          K: ${{ secrets.ASC_KEY_ID }}
+          I: ${{ secrets.ASC_ISSUER_ID }}
+          P: ${{ secrets.ASC_KEY_P8 }}
+          T: ${{ vars.APPLE_TEAM_ID }}
+        run: |
+          for v in K I P T; do eval "x=\$$v"; if [ -z "$x" ]; then echo "Eksik: $v (ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8, APPLE_TEAM_ID)"; exit 1; fi; done
+      - name: Dosyaları yerleştir
+        run: |
+          mkdir -p www resources
+          cp index.html www/index.html
+          cp icon.png resources/icon.png
+          cp splash.png resources/splash.png
+      - name: Paketleri kur
+        run: |
+          npm install --legacy-peer-deps
+          npm install --legacy-peer-deps @capacitor/ios@^8.0.0
+      - name: iOS projesi
+        run: npx cap add ios
+      - name: Simgeler
+        run: npx @capacitor/assets generate --ios --iconBackgroundColor '#0f172a' --splashBackgroundColor '#0f172a' || echo "simge üretilemedi"
+      - name: Firebase dosyası
+        env:
+          GSI: ${{ secrets.GOOGLE_SERVICE_INFO_B64 }}
+        run: |
+          if [ -n "$GSI" ]; then echo "$GSI" | base64 -d > ios/App/App/GoogleService-Info.plist; echo "GoogleService-Info.plist eklendi"; else echo "GoogleService-Info.plist yok (bildirim ve Firebase girişi çalışmaz)"; fi
+      - name: Senkronize et
+        run: npx cap sync ios
+      - name: Info.plist ve yetkiler
+        env:
+          IOS_ADMOB_ID: ${{ vars.IOS_ADMOB_APP_ID || 'ca-app-pub-3940256099942544~1458002511' }}
+        run: |
+          P=ios/App/App/Info.plist
+          /usr/libexec/PlistBuddy -c "Add :GADApplicationIdentifier string $IOS_ADMOB_ID" $P || true
+          /usr/libexec/PlistBuddy -c "Add :NSUserTrackingUsageDescription string Sana daha uygun reklamlar göstermek için kullanılır. İstersen reddedebilirsin, oyun aynı şekilde çalışır." $P || true
+          /usr/libexec/PlistBuddy -c "Add :SKAdNetworkItems array" $P || true
+          /usr/libexec/PlistBuddy -c "Add :SKAdNetworkItems:0 dict" $P || true
+          /usr/libexec/PlistBuddy -c "Add :SKAdNetworkItems:0:SKAdNetworkIdentifier string cstr6suwn9.skadnetwork" $P || true
+          /usr/libexec/PlistBuddy -c "Add :ITSAppUsesNonExemptEncryption bool false" $P || true
+          cat > ios/App/App/App.entitlements <<'EOF'
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+          <key>com.apple.developer.applesignin</key><array><string>Default</string></array>
+          <key>aps-environment</key><string>production</string>
+          </dict></plist>
+          EOF
+          sed -i 's/^          //' ios/App/App/App.entitlements
+      - name: API anahtarını yaz
+        env:
+          P8: ${{ secrets.ASC_KEY_P8 }}
+          KID: ${{ secrets.ASC_KEY_ID }}
+        run: |
+          mkdir -p ~/private_keys
+          printf '%s' "$P8" > ~/private_keys/AuthKey_$KID.p8
+      - name: Sürüm numarası ve arşivle
+        env:
+          TEAM: ${{ vars.APPLE_TEAM_ID }}
+          KID: ${{ secrets.ASC_KEY_ID }}
+          ISS: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          cd ios/App
+          xcodebuild -project App.xcodeproj -scheme App -configuration Release -destination 'generic/platform=iOS' \
+            -archivePath $RUNNER_TEMP/App.xcarchive archive \
+            DEVELOPMENT_TEAM=$TEAM CODE_SIGN_STYLE=Automatic CODE_SIGN_ENTITLEMENTS=App/App.entitlements \
+            CURRENT_PROJECT_VERSION=${{ github.run_number }} MARKETING_VERSION=1.0.${{ github.run_number }} \
+            -allowProvisioningUpdates -authenticationKeyPath ~/private_keys/AuthKey_$KID.p8 -authenticationKeyID $KID -authenticationKeyIssuerID $ISS | tail -40
+      - name: IPA üret ve TestFlight'a yükle
+        env:
+          TEAM: ${{ vars.APPLE_TEAM_ID }}
+          KID: ${{ secrets.ASC_KEY_ID }}
+          ISS: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          cat > $RUNNER_TEMP/export.plist <<EOF
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+          <key>method</key><string>app-store-connect</string>
+          <key>teamID</key><string>$TEAM</string>
+          <key>destination</key><string>upload</string>
+          <key>signingStyle</key><string>automatic</string>
+          </dict></plist>
+          EOF
+          sed -i 's/^          //' $RUNNER_TEMP/export.plist
+          xcodebuild -exportArchive -archivePath $RUNNER_TEMP/App.xcarchive -exportPath $RUNNER_TEMP/out -exportOptionsPlist $RUNNER_TEMP/export.plist \
+            -allowProvisioningUpdates -authenticationKeyPath ~/private_keys/AuthKey_$KID.p8 -authenticationKeyID $KID -authenticationKeyIssuerID $ISS | tail -30
+      - name: Anahtarı temizle
+        if: always()
+        run: rm -rf ~/private_keys

@@ -294,7 +294,7 @@ button.pill{border:0;color:inherit;font:inherit}
 .resr{border-radius:16px;margin-top:10px;border:1px solid #facc1555}
 #home .dly{margin-top:0}
 </style>
-<style>#tCard,#bLig,#bMq,#bFr,#bRoom,#bSefer,#bAdJ,#bRef,#eMem,#tCard,#dCard,#qCard,#eX2,#bxAd,#bAd{display:none!important}</style></head>
+<style>#tCard,#bMq,#bFr,#bRoom,#bSefer,#bAdJ,#bRef,#tCard,#dCard,#qCard,#eX2,#bxAd,#bAd{display:none!important}</style></head>
 <body>
 
 <!-- ANA MENÜ -->
@@ -981,7 +981,7 @@ function endGame(){if(G.over)return;G.over=true;gClear();clearTg();$("bnr").clas
   "<div class='card' style='margin-top:10px'><div class='rw'><span>Score</span><b>"+fmt(score)+"</b></div><div class='rw'><span>Correct answers</span><b>"+G.st.cor+"/"+G.st.ans+"</b></div><div class='rw'><span>Regions conquered</span><b>"+G.st.conq+"</b></div><div class='rw'><span>En uzun seri</span><b>"+G.st.sbest+"</b></div><div class='rw' style='border:0'><span>XP earned</span><b style='color:var(--acc)'>+"+xp+"</b></div></div>"+
   (l1>l0?"<p style='text-align:center;font-weight:700'>⬆️ Level up: "+l1+" · "+title(l1)+"</p>"+(function(){var u=[];for(var x=l0+1;x<=l1;x++)u=u.concat(unlockedAt(x));return u.length?"<p style='text-align:center'>🎨 Unlocked: "+u.join(", ")+"</p>":""})():"")+
   (nb.length?"<p style='text-align:center'>New badge: "+nb.map(function(b){return b[1]+" "+b[2]}).join(", ")+"</p>":"")+
-  (P.mem!=null&&!lqDone()?"<button class='btn' id='eMem' style='width:100%;margin-top:8px;background:#0e7490'>📝 Bugünün Memleket Sınavı seni bekliyor</button>":P.mem==null?"<button class='btn' id='eMem' style='width:100%;margin-top:8px;background:#0e7490'>🏠 Memleketini seç, iline puan kazandır</button>":"")+
+  (P.mem!=null&&!lqDone()?"<button class='btn' id='eMem' style='width:100%;margin-top:8px;background:#0e7490'>📝 Today's County Quiz is waiting for you</button>":P.mem==null?"<button class='btn' id='eMem' style='width:100%;margin-top:8px;background:#0e7490'>🏠 Pick your county, score points for it</button>":"")+
   (xp>0?"<button class='btn' id='eX2' style='width:100%;margin-top:8px;background:#7c3aed'>🎬 Watch an ad to double your XP (+"+xp+")</button>":"")+
   "<div class='act' style='margin-top:10px'><button class='btn' id='eHome'>Main menu</button><button class='btn p' id='eAgain'>"+(G.sefer?(place===1&&G.sefer<8?"Next stage ▶":"Tekrar dene"):G.daily?"Normal match":"Tekrar oyna")+"</button></div>"+(G.daily?"<p class='mut' style='text-align:center;font-size:12px'>Yeni harita "+untilTxt()+" sonra</p>":"")+
   "<button class='btn' id='eShare' style='width:100%;margin-top:8px'>📤 Share result</button>"+(G.rep.length?"<button class='btn' id='eRep' style='width:100%;margin-top:8px'>⚑ Report flagged questions ("+G.rep.length+")</button>":"");
@@ -1083,7 +1083,7 @@ var TT=null;function toast(t){var e=$("toast");e.textContent=t;e.classList.add("
 function goHome(){if(G&&!G.over&&!G.client)gClear();G=null;ME=0;RNG=Math.random;$("bubL").innerHTML="";$("bnr").classList.remove("on");$("toast").classList.remove("on");show("home");renderHome()}
 function renderHome(){setTimeout(function(){try{frHome()}catch(e){}},0);setTimeout(function(){try{heroMap();unlRender()}catch(e){}},0);var l=lvOf(P.xp),b=lvBase(l),n=lvBase(l+1);$("hLv").textContent=l;$("hLv").title=myAv();$("hTitle").textContent=title(l);$("hXp").textContent=fmt(P.xp-b)+" / "+fmt(n-b)+" XP";
   $("hBar").style.width=((P.xp-b)/(n-b)*100)+"%";$("hJk").textContent=P.jk;$("hStreak").textContent=P.dayStreak;
-  segSet("sDiff",SET.diff);segSet("sLen",SET.len);renderDaily();optTxt();$("adS").textContent="+1 joker · today "+Math.max(0,adDayLeft())+" left";$("ligS").innerHTML=P.mem==null?"Memleketini seç, iline puan kazandır":lqDone()?"Bugünün sınavı: "+P.lq.s+"/100 ✓":"<b style='color:var(--acc)'>📝 Bugünün 10 sorusu hazır</b>";var S=P.sefer||{},n=Object.keys(S).length;$("sfP").textContent=n?"· "+Math.min(n,8)+"/8 areas":""}
+  segSet("sDiff",SET.diff);segSet("sLen",SET.len);renderDaily();optTxt();$("adS").textContent="+1 joker · today "+Math.max(0,adDayLeft())+" left";$("ligS").innerHTML=P.mem==null?"Pick your county, score points for it":lqDone()?"Today's quiz: "+P.lq.s+"/100 ✓":"<b style='color:var(--acc)'>📝 Today's 10 questions are ready</b>";var S=P.sefer||{},n=Object.keys(S).length;$("sfP").textContent=n?"· "+Math.min(n,8)+"/8 areas":""}
 /* ---------- günün tuzak sorusu ---------- */
 var TRAP=[
 ["Avustralya'nın başkenti neresidir?","Canberra","Sidney","Melbourne","Brisbane","En büyük şehir Sidney, ama başkent Canberra'dır."],
@@ -1283,7 +1283,7 @@ function mqPick(){var dz=[1,2,2,2,3,3,3,3,4,4],out=[],used={},lc=null;
   dz.forEach(function(d){var c=QB.filter(function(q){return (q[7]||2)===d&&!used[qid(q)]});var f=c.filter(function(q){return !SEENS[qid(q)]&&q[6]!==lc});if(f.length<5)f=c;var q=f[Math.floor(Math.random()*f.length)];if(q){used[qid(q)]=1;out.push(q);lc=q[6]}});return shuf(out)}
 function mqRun(Q,title,done){var k=0,sc=0,ans=[],T=15,tick=null;
   function show(){var q=Q[k],ops=shuf([q[1],q[2],q[3],q[4]]),left=T,t0=Date.now();
-    modal("<div style='display:flex;justify-content:space-between;align-items:center'><b>"+title+" · "+(k+1)+"/"+Q.length+"</b><span class='mut'><b style='color:var(--acc)'>"+sc+"</b> puan</span></div>"+
+    modal("<div style='display:flex;justify-content:space-between;align-items:center'><b>"+title+" · "+(k+1)+"/"+Q.length+"</b><span class='mut'><b style='color:var(--acc)'>"+sc+"</b> pts</span></div>"+
       "<div class='bar' style='margin:8px 0 12px'><i id='mqT' style='width:100%;transition:width .25s linear'></i></div>"+
       "<div class='mut' style='font-size:12px'>"+["","⭐","⭐⭐","⭐⭐⭐","⭐⭐⭐⭐"][q[7]||2]+" "+esc(CATN[q[6]]||"")+"</div><h3 style='margin:4px 0 12px;font-size:18px'>"+esc(q[0])+"</h3>"+
       "<div id='mqO'>"+ops.map(function(o,i){return "<button class='btn' data-i='"+i+"' style='width:100%;margin-top:8px;text-align:left;padding:14px'>"+esc(o)+"</button>"}).join("")+"</div>");
@@ -1328,7 +1328,7 @@ async function mqShow(c,me){var m=await mqGet(c);if(!m){toast("Challengema açı
   if(my&&!own){var w=my.s>m.s,t=my.s===m.s;h+="<div style='text-align:center;font-size:30px;font-weight:800;margin:6px 0'>"+(w?"🏆 Kazandın!":t?"🤝 Berabere":"😅 Kaybettin")+"</div>"+
     "<div class='card'><div class='rw'><span>You</span><b>"+my.s+" "+mqEm(my.a||[])+"</b></div><div class='rw' style='border:0'><span>"+esc(nmF(m.ad)||"Rakip")+"</span><b>"+m.s+" "+mqEm(m.a||[])+"</b></div></div>"}
   var all=[{ad:(m.ad||"Kurucu")+" 👑",s:m.s,id:m.u}].concat(L).sort(function(a,b){return b.s-a.s});
-  h+="<div class='lbl' style='margin-top:10px'>Sıralama · "+all.length+" kişi</div>"+all.map(function(x,i){return "<div class='rk' style='border-color:"+(x.id===UID?"var(--acc)":"#334155")+"'><span class='m'>"+(i<3?["🥇","🥈","🥉"][i]:(i+1)+".")+"</span><span style='flex:1'>"+esc(nmF(x.ad)||"Oyuncu")+(x.id===UID?" (sen)":"")+"</span><b>"+x.s+"</b></div>"}).join("")+
+  h+="<div class='lbl' style='margin-top:10px'>Sıralama · "+all.length+" kişi</div>"+all.map(function(x,i){return "<div class='rk' style='border-color:"+(x.id===UID?"var(--acc)":"#334155")+"'><span class='m'>"+(i<3?["🥇","🥈","🥉"][i]:(i+1)+".")+"</span><span style='flex:1'>"+esc(nmF(x.ad)||"Oyuncu")+(x.id===UID?" (you)":"")+"</span><b>"+x.s+"</b></div>"}).join("")+
     "<div class='act'><button class='btn' id='mqNw'>Yeni meydan okuma</button><button class='btn p' id='mqSh'>📤 Paylaş</button></div>";
   modal(h);$("mqNw").onclick=mqStart;$("mqSh").onclick=function(){share(own?mqShareTxt(c,m.s,m.a||[]):"⚔️ Bilgi Savaşı meydan okuması "+c+"\n"+(my?"Ben "+my.s+" puan yaptım "+mqEm(my.a||[]):"")+"\nSen de dene: "+MQ_URL+"?m="+c)}}
 function mqBoot(){try{var mm=location.search.match(/[?&]m=([A-Z0-9]{6})/i);if(mm)setTimeout(function(){mqJoin(mm[1].toUpperCase())},1200)}catch(e){}}
@@ -1393,7 +1393,7 @@ function isUnl(u){return lvOf(P.xp)>=u.lv||(P.unl&&P.unl[u.id])}
 function unlRender(){var l=lvOf(P.xp);P.unl=P.unl||{};var news=[];
   if(P.unlInit==null){P.unlInit=1;UNL.forEach(function(u){if(l>=u.lv||(u.id==="bLig"&&P.mem!=null)||(u.id==="bMq"&&(P.mq||[]).length)||(u.id==="bSefer"&&P.sefer))P.unl[u.id]=1});saveP()}
   UNL.forEach(function(u){var b=$(u.id);if(!b)return;var ok=l>=u.lv||P.unl[u.id];if(ok&&!P.unl[u.id]){P.unl[u.id]=1;news.push(u.nm)}
-    b.classList.toggle("lock",!ok);var k=b.querySelector(".lk");if(!ok&&!k){k=document.createElement("span");k.className="lk";b.appendChild(k)}if(k){k.textContent=ok?"":"🔒 Seviye "+u.lv;k.hidden=ok}});
+    b.classList.toggle("lock",!ok);var k=b.querySelector(".lk");if(!ok&&!k){k=document.createElement("span");k.className="lk";b.appendChild(k)}if(k){k.textContent=ok?"":"🔒 Level "+u.lv;k.hidden=ok}});
   var dOk=P.games>=1||P.daily||lvOf(P.xp)>=2;$("dCard").hidden=!dOk;if($("tCard"))$("tCard").hidden=!dOk;$("secDay").hidden=!dOk&&$("chC").hidden;
   if(news.length){saveP();setTimeout(function(){banner("🔓 New mode unlocked!",news.join(" · "));CF.burst(90,["#facc15","#22c55e","#3b82f6"])},600)}}
 function unlGuard(id,fn){return function(){var u=UNL.filter(function(x){return x.id===id})[0];if(u&&!isUnl(u)){vib(30);toast("🔒 "+u.nm+" seviye "+u.lv+" unlocks at level · now level "+lvOf(P.xp));return}return fn.apply(this,arguments)}}
@@ -1463,16 +1463,16 @@ function reportFlow(){var L=G?G.rep:[];if(!L.length)return;
     openMail("Bilgi Savaşı · soru bildirimi",body);G.rep=[];close("mOv");toast("Thanks! We will review the question")}}
 
 /* ---------- Firebase (Play Store sürümü için; Claude içinde kullanılmaz) ---------- */
-var FB_CONFIG=null;var FB_OLD={apiKey:"AIzaSyCnjqmj60yHADEXn0OZfnWbE795DpMzJJg",authDomain:"il-1bc13.firebaseapp.com",databaseURL:"https://il-1bc13-default-rtdb.europe-west1.firebasedatabase.app",projectId:"il-1bc13",storageBucket:"il-1bc13.firebasestorage.app",messagingSenderId:"90014705022",appId:"1:90014705022:web:e38f2b691c93e159143f2f"};
+var FB_CONFIG={apiKey:"AIzaSyArvxiVGIx7gVWUkcLRami2SLp7xamRsW8",authDomain:"knowledge-war-uk.firebaseapp.com",projectId:"knowledge-war-uk",storageBucket:"knowledge-war-uk.firebasestorage.app",messagingSenderId:"897000478785",appId:"1:897000478785:web:c78a5252fe8198627b4ec0"};var FB_OLD={apiKey:"AIzaSyCnjqmj60yHADEXn0OZfnWbE795DpMzJJg",authDomain:"il-1bc13.firebaseapp.com",databaseURL:"https://il-1bc13-default-rtdb.europe-west1.firebasedatabase.app",projectId:"il-1bc13",storageBucket:"il-1bc13.firebasestorage.app",messagingSenderId:"90014705022",appId:"1:90014705022:web:e38f2b691c93e159143f2f"};
 var FBV="10.14.1";
 function inClaude(){return !!(window.claude&&window.claude.use)}
 var FBP=null,FBERR="";
 function fbLoad(){if(FBP)return FBP;FBP=(async function(){if(!FB_CONFIG||!FB_CONFIG.apiKey){FBERR="ayar yok";return null}if(inClaude())return null;
   function sc(n){if((window.__fbsc=window.__fbsc||{})[n])return Promise.resolve();return new Promise(function(res,rej){var s=document.createElement("script");s.onload=function(){window.__fbsc[n]=1;res()};s.src="https://www.gstatic.com/firebasejs/"+FBV+"/firebase-"+n+"-compat.js";s.onerror=function(){s.remove();rej({code:"script "+n})};document.head.appendChild(s)})}
-  try{await sc("app");await Promise.all([sc("auth"),sc("firestore"),sc("database")]);
+  try{await sc("app");await Promise.all([sc("auth"),sc("firestore")]);
     FBERR="giriş";var app=firebase.apps&&firebase.apps.length?firebase.app():firebase.initializeApp(FB_CONFIG);var au=firebase.auth(),cu=await Promise.race([new Promise(function(r){var un=au.onAuthStateChanged(function(x){un();r(x)})}),new Promise(function(r){setTimeout(function(){r(null)},6000)})]);
     var cr=cu?{user:cu}:await Promise.race([au.signInAnonymously(),new Promise(function(_,rj){setTimeout(function(){rj({code:"zaman aşımı"})},15000)})]);FBERR="";
-    var FO={uid:cr.user.uid,fs:firebase.firestore(),rt:firebase.database()};setTimeout(gBoot,1500);return FO}catch(e){console.warn("firebase",e);FBERR=(FBERR==="giriş"?"giriş: ":"yükleme: ")+((e&&(e.code||e.message))||e&&e.type||"bilinmiyor");return null}})();return FBP}
+    var FO={uid:cr.user.uid,fs:firebase.firestore(),rt:(function(){var o=new Proxy(function(){},{get:function(t,k){return k==="then"?undefined:o},apply:function(){return o}});return o})()};setTimeout(gBoot,1500);return FO}catch(e){console.warn("firebase",e);FBERR=(FBERR==="giriş"?"giriş: ":"yükleme: ")+((e&&(e.code||e.message))||e&&e.type||"bilinmiyor");return null}})();return FBP}
 /* ---------- Google ile giriş + bulut kaydı ---------- */
 var GWEB="90014705022-736iltqtgn8bicm6pgppdspbap5e35j0.apps.googleusercontent.com",GT=null;
 function gPlug(){var C=window.Capacitor;return C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.SocialLogin||null}
@@ -1629,16 +1629,16 @@ var DB=null,USR=null,UID=null,CLOUD=null;
 function cloudInit(){return (async function(){try{if(!inClaude()){var F=await fbLoad();if(F){DB=F.fs;UID=F.uid;try{F.rt.ref(".info/serverTimeOffset").once("value",function(x){SOFF=+x.val()||0})}catch(e){}USR={profiles:async function(){return{}}};return}}else{var r=await Promise.all([window.claude.use("user"),window.claude.use("db")]);USR=r[0];DB=r[1];if(USR)UID=await USR.id()}}catch(e){}if(!UID){if(!P.dev){P.dev="d"+Math.random().toString(36).slice(2,12)+Date.now().toString(36);saveP()}UID=P.dev}})()}CLOUD=cloudInit();
 function weekKey(d){d=new Date(d==null?NOW():d);var t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));var day=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-day);var y=t.getUTCFullYear(),w=Math.ceil(((t-Date.UTC(y,0,1))/864e5+1)/7);return y+"-H"+(w<10?"0":"")+w+(DTEST?"r":"s")}
 function lastWeekKey(){var d=new Date(NOW());d.setDate(d.getDate()-7);return weekKey(d)}
-function weekLeft(){var n=new Date(),m=new Date(n);m.setDate(n.getDate()+(8-(n.getDay()||7)));m.setHours(0,0,0,0);var d=Math.max(0,m-n),g=Math.floor(d/864e5),h=Math.floor(d%864e5/36e5);return (g?g+" gün ":"")+h+" h"}
+function weekLeft(){var n=new Date(),m=new Date(n);m.setDate(n.getDate()+(8-(n.getDay()||7)));m.setHours(0,0,0,0);var d=Math.max(0,m-n),g=Math.floor(d/864e5),h=Math.floor(d%864e5/36e5);return (g?g+" d ":"")+h+" h"}
 function ligAdd(pts,quiz){if(!quiz||P.mem==null||!(pts>=0))return;var wk=weekKey();if(P.ligW!==wk){P.ligW=wk;P.ligP=0;P.ligM=0}P.ligP+=pts;P.ligM++;saveP();ligPush()}
 async function ligPush(){try{await CLOUD;if(!DB||!UID||P.mem==null)return;var wk=weekKey();if(P.ligW!==wk)return;await DB.collection("lig").doc(UID).set({w:wk,il:P.mem,p:P.ligP||0,m:P.ligM||0,ad:String(nmF(P.nick)||"").slice(0,16),j:P.memAt||0,lv:lvOf(P.xp),d:dayKey(),dp:Math.min(50,Math.round(spTot(spDay()))),dn:dayNum(),at:Date.now(),ts:firebase.firestore.FieldValue.serverTimestamp()})}catch(e){}}
-function ilOpts(sel){return MAP.il.slice().sort(function(a,b){return a.n.localeCompare(b.n,"tr")}).map(function(x){return "<option value='"+x.id+"'"+(x.id===sel?" selected":"")+">"+esc(x.n)+"</option>"}).join("")}
-function memPick(after,force){if(!memCanFix()){modal("<button class='x' data-x='mOv'>✕</button><h3>🏛️ Memleketin</h3><p><b>"+esc(IL[P.mem].n)+"</b>. Memleket kalıcıdır, dernekten ayrılınmaz 🙂</p>");return}
-  modal((force?"<i data-lock></i>":"<button class='x' data-x='mOv'>✕</button>")+"<h3>🏠 Memleketin neresi?</h3><p class='mut' style='margin-top:-6px'>"+(DERNEK?"Seçtiğin ilin derneğine üye olursun. <b>Memleket kalıcıdır</b>":"Puanların bu ile yazılır")+(!DERNEK?".":P.mem==null?"; yanlış seçersen ilk 24 saatte bir kez düzeltebilirsin.":". Bu senin tek düzeltme hakkın.")+"</p>"+
-  "<select id='memSel' style='width:100%;padding:12px;border-radius:12px;background:var(--bg);color:var(--tx);border:2px solid var(--bg3);font-size:17px'>"+(P.mem==null?"<option value=''>İl seç…</option>":"")+ilOpts(P.mem)+"</select><div class='lbl' style='margin-top:10px'>Takma adın ("+(DERNEK?"dernekte":"ligde")+" görünür)</div><input id='memNick' maxlength='16' value='"+esc(P.nick||"")+"' placeholder='ör. Çorumlu Leblebi' style='width:100%;padding:12px;border-radius:12px;background:var(--bg);color:var(--tx);border:2px solid var(--bg3);font-size:16px'>"+
-  "<button class='btn y' id='memOk' style='width:100%;margin-top:10px'>Kaydet</button>");
-  $("memOk").onclick=function(){var v=$("memSel").value;if(v===""){toast("Bir il seç");return}var nk=String($("memNick").value||"").trim().slice(0,16);if(!nk){toast("Bir takma ad yaz");return}if(badNm(nk)){toast("🚫 That nickname isn't allowed, try another");return}
-    if(P.mem==null){P.memAt=NOW();P.memGrace=NOW()}else if(+v!==P.mem)P.memFix=1;P.mem=+v;P.nick=nk;saveP();ligPush();toast(DERNEK?"🏛️ "+drN(P.mem)+" üyesisin!":"🏠 Memleketin: "+IL[P.mem].n);renderHome();if(after)after();else if(DERNEK)drOpen("pano");else renderLig()}}
+function ilOpts(sel){return MAP.il.slice().sort(function(a,b){return a.n.localeCompare(b.n,"en")}).map(function(x){return "<option value='"+x.id+"'"+(x.id===sel?" selected":"")+">"+esc(x.n)+"</option>"}).join("")}
+function memPick(after,force){if(!memCanFix()){modal("<button class='x' data-x='mOv'>✕</button><h3>🏠 Your county</h3><p><b>"+esc(IL[P.mem].n)+"</b>. Your county is permanent 🙂</p>");return}
+  modal((force?"<i data-lock></i>":"<button class='x' data-x='mOv'>✕</button>")+"<h3>🏠 Which county are you from?</h3><p class='mut' style='margin-top:-6px'>"+(DERNEK?"You join your county's club. <b>Your county is permanent</b>":"Your points count for this county")+(!DERNEK?".":P.mem==null?"; if you pick wrong you can fix it once in the first 24 hours.":". This is your one correction.")+"</p>"+
+  "<select id='memSel' style='width:100%;padding:12px;border-radius:12px;background:var(--bg);color:var(--tx);border:2px solid var(--bg3);font-size:17px'>"+(P.mem==null?"<option value=''>Pick a county…</option>":"")+ilOpts(P.mem)+"</select><div class='lbl' style='margin-top:10px'>Nickname ("+(DERNEK?"shown in the club":"shown in the league")+")</div><input id='memNick' maxlength='16' value='"+esc(P.nick||"")+"' placeholder='e.g. Yorkshire Pud' style='width:100%;padding:12px;border-radius:12px;background:var(--bg);color:var(--tx);border:2px solid var(--bg3);font-size:16px'>"+
+  "<button class='btn y' id='memOk' style='width:100%;margin-top:10px'>Save</button>");
+  $("memOk").onclick=function(){var v=$("memSel").value;if(v===""){toast("Pick a county");return}var nk=String($("memNick").value||"").trim().slice(0,16);if(!nk){toast("Enter a nickname");return}if(badNm(nk)){toast("🚫 That nickname isn't allowed, try another");return}
+    if(P.mem==null){P.memAt=NOW();P.memGrace=NOW()}else if(+v!==P.mem)P.memFix=1;P.mem=+v;P.nick=nk;saveP();ligPush();toast(DERNEK?"🏛️ "+drN(P.mem)+" – you joined!":"🏠 Your county: "+IL[P.mem].n);renderHome();if(after)after();else if(DERNEK)drOpen("pano");else renderLig()}}
 var LIGC="ort",MINP=3;
 async function ligFetch(wk){await CLOUD;if(!DB)return null;var q=await DB.collection("lig").where("w","==",wk).get();return q.docs.map(function(d){var x=d.data();return{id:d.id,il:+x.il,p:+x.p||0,m:+x.m||0,ad:String(x.ad||"").slice(0,16)}}).filter(function(x){return IL[x.il]&&x.p>=0&&x.p<=700})}
 function ligAgg(rows){var by={};rows.forEach(function(r){var o=by[r.il]||(by[r.il]={il:r.il,p:0,n:0,m:0});o.p+=r.p;o.n++;o.m+=r.m});var L=Object.keys(by).map(function(k){var o=by[k];o.avg=Math.round(o.p/Math.max(1,o.n)*10)/10;o.ok=o.n>=MINP;o.v=LIGC==="ort"?o.avg:o.p;return o});
@@ -1647,23 +1647,23 @@ function ligMap(agg){var mx=agg.length?agg[0].v:1,rk={};agg.forEach(function(a,i
   return "<svg viewBox='0 0 1000 422' style='width:100%;display:block;background:#0b1222;border-radius:12px;margin:6px 0'>"+MAP.il.map(function(x){var i=rk[x.id],f="#1e293b";if(i!=null){var k=agg[i].v/Math.max(1,mx);f=i===0?"#facc15":i<3?"#f59e0b":"hsl(210,80%,"+(22+k*40).toFixed(0)+"%)"}if(x.id===P.mem&&i==null)f="#334155";return "<path d='"+x.d+"' fill='"+f+"' stroke='"+(x.id===P.mem?"#fff":"#0b1222")+"' stroke-width='"+(x.id===P.mem?2.5:.8)+"'/>"}).join("")+"</svg>"}
 async function renderLig(){if(P.mem==null){memPick();return}lqFix();
   var wk=weekKey(),mine=P.ligW===wk?(P.ligP||0):0;
-  var head="<button class='x' data-x='mOv'>✕</button><h3>"+(DERNEK?"🏆 Dernek Sıralaması":"🏠 Hometown League")+"</h3><div class='mut' style='margin-top:-6px;font-size:13px'>Bu hafta · bitişe "+weekLeft()+"</div>"+
-   "<div class='card' style='margin-top:8px'><div class='rw'><span>Memleketin</span><b>"+esc(IL[P.mem].n)+" <button class='btn' id='memCh' style='padding:4px 10px;font-size:12px'>Değiştir</button></b></div><div class='rw' style='border:0'><span>Bu hafta katkın</span><b>"+fmt(mine)+" puan</b></div></div>"+lqCard()+"<button class='btn' id='ligInv' style='width:100%;margin-top:8px'>📣 Hemşerini çağır, "+esc(IL[P.mem].n)+" güçlensin</button>";
-  modal(head+"<div class='seg' id='ligT' style='margin-top:10px'><button data-v='ort'>Ortalama</button><button data-v='top'>Toplam</button></div><div id='ligB'><p class='mut'>Sıralama yükleniyor…</p></div>");$("memCh").onclick=function(){memPick()};if(!memCanFix())$("memCh").style.display="none";
-  if($("lqGo"))$("lqGo").onclick=lqStart;$("ligInv").onclick=function(){share("🏠 "+IL[P.mem].n+" Hometown League'nde yarışıyor, takıma gel!\n"+refMsg())};segSet("ligT",LIGC);seg("ligT",function(v){LIGC=v;renderLig()});
-  var box=function(){return $("ligB")};var to=setTimeout(function(){if(box())box().innerHTML="<p class='mut'>Sıralamaya ulaşılamadı, biraz sonra tekrar dene.</p>"},10000);
-  try{await CLOUD;if(!DB){clearTimeout(to);if(box())box().innerHTML="<p>İl sıralaması burada açılamadı. Sıralamayı görmek ve puanını göndermek için Claude'a giriş yapmış olman ve bu oyuna davet edilmiş olman gerekiyor.</p><p class='mut'>Puanların yine de telefonda birikiyor; bağlanınca gönderilir.</p>";return}
+  var head="<button class='x' data-x='mOv'>✕</button><h3>"+(DERNEK?"🏆 Club table":"🏠 Hometown League")+"</h3><div class='mut' style='margin-top:-6px;font-size:13px'>This week · ends in "+weekLeft()+"</div>"+
+   "<div class='card' style='margin-top:8px'><div class='rw'><span>Your county</span><b>"+esc(IL[P.mem].n)+" <button class='btn' id='memCh' style='padding:4px 10px;font-size:12px'>Change</button></b></div><div class='rw' style='border:0'><span>Your points this week</span><b>"+fmt(mine)+" pts</b></div></div>"+lqCard()+"<button class='btn' id='ligInv' style='width:100%;margin-top:8px'>📣 Rally your mates for "+esc(IL[P.mem].n)+"</button>";
+  modal(head+"<div class='seg' id='ligT' style='margin-top:10px'><button data-v='ort'>Average</button><button data-v='top'>Total</button></div><div id='ligB'><p class='mut'>Loading the table…</p></div>");$("memCh").onclick=function(){memPick()};if(!memCanFix())$("memCh").style.display="none";
+  if($("lqGo"))$("lqGo").onclick=lqStart;$("ligInv").onclick=function(){share("🏠 "+IL[P.mem].n+" is competing in the Hometown League, join the team!\n"+refMsg())};segSet("ligT",LIGC);seg("ligT",function(v){LIGC=v;renderLig()});
+  var box=function(){return $("ligB")};var to=setTimeout(function(){if(box())box().innerHTML="<p class='mut'>Couldn't reach the table, try again in a moment.</p>"},10000);
+  try{await CLOUD;if(!DB){clearTimeout(to);if(box())box().innerHTML="<p>The league table couldn't be opened. Check your internet connection and try again.</p><p class='mut'>Your points are still saved on your phone and will be sent when you're back online.</p>";return}
     ligPush();var rows=await ligFetch(wk),last=null;try{var lr=await ligFetch(lastWeekKey());last=ligAgg(lr);if(!champOk(lr,last))last=null}catch(e){}clearTimeout(to);if(!box())return;
     if(UID&&mine>0&&!rows.some(function(r){return r.id===UID}))rows.push({id:UID,il:P.mem,p:mine,m:P.ligM||0,ad:P.nick||""});
     var agg=ligAgg(rows),md=["🥇","🥈","🥉"],my=agg.findIndex(function(a){return a.il===P.mem});
-    var h=(last&&last.length?"<div class='card' style='text-align:center'>🏆 Geçen haftanın şampiyonu"+(last[0].il===P.mem?" (senin ilin! 🏆)":"")+": <b>"+esc(IL[last[0].il].n)+"</b> <span class='mut'>("+fmt(last[0].v)+(LIGC==="ort"?" ort.":" puan")+")</span></div>":"")+ligMap(agg)+
-     (my>=0?"<p style='text-align:center;margin:4px 0 8px'><b>"+esc(IL[P.mem].n)+"</b> şu an <b>"+(my+1)+".</b> sırada</p>":"<p class='mut' style='text-align:center'>"+esc(IL[P.mem].n)+" bu hafta henüz puan almadı. Günün sınavını çöz, ilini listeye sok!</p>");
-    h+=agg.length?agg.slice(0,30).map(function(a,i){return "<div class='rk' style='border-color:"+(i<3?"#facc15":"#334155")+(a.il===P.mem?";outline:2px solid var(--acc)":"")+"'><span class='m'>"+(md[i]||(i+1)+".")+"</span><span style='flex:1'>"+esc(IL[a.il].n)+"<div class='mut' style='font-size:11px'>"+a.n+" oyuncu"+(LIGC==="ort"?" · toplam "+fmt(a.p)+(a.ok?"":" · sıralama için en az "+MINP+" oyuncu"):" · ort. "+a.avg)+"</div></span><b"+(LIGC==="ort"&&!a.ok?" class='mut'":"")+">"+(LIGC==="ort"?a.avg:fmt(a.p))+"</b></div>"}).join(""):"<p class='mut'>Bu hafta henüz kimse puan almadı. İlk sen ol! 👑</p>";
+    var h=(last&&last.length?"<div class='card' style='text-align:center'>🏆 Last week's champion"+(last[0].il===P.mem?" (your county! 🏆)":"")+": <b>"+esc(IL[last[0].il].n)+"</b> <span class='mut'>("+fmt(last[0].v)+(LIGC==="ort"?" avg":" pts")+")</span></div>":"")+ligMap(agg)+
+     (my>=0?"<p style='text-align:center;margin:4px 0 8px'><b>"+esc(IL[P.mem].n)+"</b> is currently <b>#"+(my+1)+"</b></p>":"<p class='mut' style='text-align:center'>"+esc(IL[P.mem].n)+" has no points yet this week. Take today's quiz and get it on the table!</p>");
+    h+=agg.length?agg.slice(0,30).map(function(a,i){return "<div class='rk' style='border-color:"+(i<3?"#facc15":"#334155")+(a.il===P.mem?";outline:2px solid var(--acc)":"")+"'><span class='m'>"+(md[i]||(i+1)+".")+"</span><span style='flex:1'>"+esc(IL[a.il].n)+"<div class='mut' style='font-size:11px'>"+a.n+" players"+(LIGC==="ort"?" · total "+fmt(a.p)+(a.ok?"":" · needs at least "+MINP+" players to rank"):" · avg "+a.avg)+"</div></span><b"+(LIGC==="ort"&&!a.ok?" class='mut'":"")+">"+(LIGC==="ort"?a.avg:fmt(a.p))+"</b></div>"}).join(""):"<p class='mut'>Nobody has scored this week yet. Be the first! 👑</p>";
     var mates=rows.filter(function(r){return r.il===P.mem}).sort(function(a,b){return b.p-a.p}).slice(0,10);
     if(mates.length){var nm={};try{nm=USR&&UID!==P.dev?await USR.profiles(mates.map(function(r){return r.id})):{}}catch(e){}
-      h+="<h3 style='margin-top:14px'>"+esc(IL[P.mem].n)+" takımı</h3>"+mates.map(function(r,i){var n=nmF(r.ad)||(nm[r.id]&&nm[r.id].name)||"Biri";return "<div class='rw'><span>"+(i+1)+". "+esc(n)+(r.id===UID?" (sen)":"")+"</span><b>"+fmt(r.p)+"</b></div>"}).join("")}
-    h+="<p class='mut' style='font-size:12px;margin-top:10px'>"+(DERNEK?"Her üye günde en çok 100 savaş puanı katar (sınav 50, maç 30, görev 20).":"Her gün 10 soruluk sınav, her doğru 10 puan.")+" <b>Ortalama</b>: oyuncu başına puan, kalabalık il avantajlı olmasın diye. <b>Toplam</b>: ilin bütün puanı. Lig her pazartesi sıfırlanır.</p>";
-    box().innerHTML=h}catch(e){clearTimeout(to);if(box())box().innerHTML="<p class='mut'>Sıralama okunamadı.</p>"}}
+      h+="<h3 style='margin-top:14px'>"+esc(IL[P.mem].n)+" team</h3>"+mates.map(function(r,i){var n=nmF(r.ad)||(nm[r.id]&&nm[r.id].name)||"Someone";return "<div class='rw'><span>"+(i+1)+". "+esc(n)+(r.id===UID?" (you)":"")+"</span><b>"+fmt(r.p)+"</b></div>"}).join("")}
+    h+="<p class='mut' style='font-size:12px;margin-top:10px'>"+(DERNEK?"Her üye günde en çok 100 savaş puanı katar (sınav 50, maç 30, görev 20).":"A 10-question quiz every day, 10 points per correct answer.")+" <b>Average</b>: points per player, so big counties get no head start. <b>Total</b>: all of the county's points. The league resets every Monday.</p>";
+    box().innerHTML=h}catch(e){clearTimeout(to);if(box())box().innerHTML="<p class='mut'>Couldn't load the table.</p>"}}
 $("bRef").onclick=openRef;setTimeout(refSync,4000);setTimeout(champSync,2500);
 
 /* ---------- arkadaşla oda (room) ---------- */
@@ -1731,7 +1731,7 @@ function rmQuit(){if(!RM)return;var r=RM.r;if(RM.host)try{r.emit("g",{k:"bye"})}
 function rmLobby(){if(!RM)return;var ps=rmPlayers(),all=RM.r.peers().filter(function(p){return p.kind==="viewer"});
   var h="<button class='x' id='rX'>✕</button><h3>👥 Oda <span style='letter-spacing:4px;color:var(--acc)'>"+esc(RM.code)+"</span></h3><div id='rLob'></div>"+
    "<p class='mut' style='margin-top:-6px;font-size:13px'>Arkadaşın: oyunu açsın → <b>👥 Arkadaşınla oyna</b> → kodu yazsın: <b>"+esc(RM.code)+"</b></p>"+
-   ps.map(function(p,i){return "<div class='rk' style='border-color:"+(i?"#64748b":"var(--acc)")+"'><span class='m'>"+esc(String(p.presence.av||"😎").slice(0,4))+"</span><span style='flex:1'>"+(CLS[p.presence.cls]?CLS[p.presence.cls].e+" ":"")+esc(rmName(p,i))+(p.sameTab?" (sen)":"")+"</span>"+(FRREADY&&p.by&&!p.sameTab&&p.by!==UID&&!(P.fr||{})[p.by]?"<button class='frAddB' data-u='"+esc(p.by)+"'>+ Ekle</button>":"")+"<b>"+(p.presence.role==="host"?"👑 Kurucu":"Hazır")+"</b></div>"}).join("")+
+   ps.map(function(p,i){return "<div class='rk' style='border-color:"+(i?"#64748b":"var(--acc)")+"'><span class='m'>"+esc(String(p.presence.av||"😎").slice(0,4))+"</span><span style='flex:1'>"+(CLS[p.presence.cls]?CLS[p.presence.cls].e+" ":"")+esc(rmName(p,i))+(p.sameTab?" (you)":"")+"</span>"+(FRREADY&&p.by&&!p.sameTab&&p.by!==UID&&!(P.fr||{})[p.by]?"<button class='frAddB' data-u='"+esc(p.by)+"'>+ Ekle</button>":"")+"<b>"+(p.presence.role==="host"?"👑 Kurucu":"Hazır")+"</b></div>"}).join("")+
    (ps.length<4?"<div class='rk' style='border-color:#334155;opacity:.6'><span class='m'>⏳</span><span style='flex:1'>Arkadaş bekleniyor…</span></div>":"")+
    (all.length>ps.length?"<p class='mut' style='font-size:12px'>+"+(all.length-ps.length)+" kişi daha bağlı</p>":"")+
    "<div class='card' style='margin-top:8px'><div class='lbl'>⚔️ Sınıfını seç</div><div class='clsg'>"+Object.keys(CLS).map(function(k){var c=CLS[k];return "<button class='clsc"+(RM.cls===k?" on":"")+"' data-cls='"+k+"'>"+clsSvg(k,58)+"<b>"+c.n+"</b><small>"+(k==="okcu"?"2 uzak saldırı":k==="suvari"?"1 kez çift saldırı":"2 ile sur")+"</small></button>"}).join("")+"</div>"+
@@ -1875,14 +1875,14 @@ var LPERM=null;function lqSet(){var dk=lqDay(),pa=dk.split("-"),di=Math.floor(Da
   var L=LPERM.length,st=(di*10)%L,out=[];for(var i=0;i<10;i++)out.push(LPERM[(st+i)%L]);
   return out.sort(function(a,b){return (a[7]-b[7])||(h32(a[0])-h32(b[0]))})}
 function lqDone(){return P.lq&&P.lq.d===lqDay()}
-function lqFix(){if(P.lq&&P.lq.run){delete P.lq.run;saveP();spAdd("s",(P.lq.s||0)/2);toast("📝 Sınav yarıda kaldı: "+(DERNEK?(P.lq.s||0)/2+" savaş puanı":(P.lq.s||0)+" puan")+" yazıldı")}}
-function lqCard(){if(P.mem==null)return "";if(lqDone())return "<div class='card' style='text-align:center;border:1px solid #22c55e55'><b>📝 Bugünün sınavı: "+P.lq.s+"/100</b><div class='mut' style='font-size:12px'>"+esc(IL[P.mem].n)+" hanesine yazıldı · yeni sorular gece 00:00'da</div></div>";
-  return "<div class='card' style='border:1px solid #3b82f6'><b>📝 Günün Memleket Sınavı</b><div class='mut' style='font-size:13px;margin:2px 0 10px'>10 soru · herkese aynı · her doğru "+(DERNEK?"5 savaş puanı":"10 puan")+" · tek hak</div><button class='btn y' id='lqGo' style='width:100%'>▶ "+esc(IL[P.mem].n)+" için başla</button></div>"}
+function lqFix(){if(P.lq&&P.lq.run){delete P.lq.run;saveP();spAdd("s",(P.lq.s||0)/2);toast("📝 Quiz left unfinished: "+(DERNEK?(P.lq.s||0)/2+" savaş puanı":(P.lq.s||0)+" pts")+" counted")}}
+function lqCard(){if(P.mem==null)return "";if(lqDone())return "<div class='card' style='text-align:center;border:1px solid #22c55e55'><b>📝 Today's quiz: "+P.lq.s+"/100</b><div class='mut' style='font-size:12px'>"+esc(IL[P.mem].n)+" · new questions at midnight</div></div>";
+  return "<div class='card' style='border:1px solid #3b82f6'><b>📝 Daily County Quiz</b><div class='mut' style='font-size:13px;margin:2px 0 10px'>10 questions · same for everyone · "+(DERNEK?"5 savaş puanı":"10 pts per correct answer")+" · one go</div><button class='btn y' id='lqGo' style='width:100%'>▶ "+esc(IL[P.mem].n)+" – start</button></div>"}
 function lqStart(){if(lqDone()||P.mem==null)return;close("mOv");setTimeout(lqStart2,60)}
 function lqStart2(){dayTick();var Q=lqSet(),k=0,sc=0,ans=[],T=15,tick=null;
   P.lq={d:lqDay(),s:0,a:[],run:1};saveP();
   function show(){var q=Q[k],ops=shuf([q[1],q[2],q[3],q[4]]),left=T;
-    modal("<div style='display:flex;justify-content:space-between;align-items:center'><b>📝 Soru "+(k+1)+"/10</b><span class='mut'>"+esc(IL[P.mem].n)+" · <b style='color:var(--acc)'>"+sc+"</b> puan</span></div>"+
+    modal("<div style='display:flex;justify-content:space-between;align-items:center'><b>📝 Question "+(k+1)+"/10</b><span class='mut'>"+esc(IL[P.mem].n)+" · <b style='color:var(--acc)'>"+sc+"</b> pts</span></div>"+
       "<div class='bar' style='margin:8px 0 12px'><i id='lqT' style='width:100%;transition:width .25s linear'></i></div>"+
       "<div class='mut' style='font-size:12px'>"+esc(CATN[q[6]]||"")+(q[5]!=="g"?" · "+esc(REGN[q[5]]||""):"")+"</div><h3 style='margin:4px 0 12px;font-size:18px'>"+esc(q[0])+"</h3>"+
       "<div id='lqO'>"+ops.map(function(o,i){return "<button class='btn' data-i='"+i+"' style='width:100%;margin-top:8px;text-align:left;padding:14px'>"+esc(o)+"</button>"}).join("")+"</div>");
@@ -1896,10 +1896,10 @@ function lqStart2(){dayTick();var Q=lqSet(),k=0,sc=0,ans=[],T=15,tick=null;
   function end(){delete P.lq.run;P.lq.s=sc;saveP();spAdd("s",sc/2);try{renderHome()}catch(e){}qev&&qev("play");
     if(sc>=80)CF.burst(120,["#facc15","#22c55e","#3b82f6"]);
     var em=ans.map(function(a){return a?"🟩":"🟥"}).join("");
-    modal("<h3 style='text-align:center'>📝 Sınav bitti!</h3><div style='text-align:center;font-size:44px;font-weight:800;color:var(--acc)'>"+sc+"<span style='font-size:18px;color:var(--mut)'>/100</span></div>"+
-      "<p style='text-align:center;font-size:20px;letter-spacing:2px;margin:6px 0'>"+em+"</p><p style='text-align:center'>🏠 "+(DERNEK?"<b>+"+(sc/2)+"</b> savaş puanı "+esc(drN(P.mem))+"'ne yazıldı":"<b>+"+sc+"</b> puan "+esc(IL[P.mem].n)+" hanesine yazıldı")+"</p>"+
-      "<div class='act'><button class='btn' id='lqSh'>📤 Paylaş</button><button class='btn p' id='lqLig'>🏆 Sıralamaya bak</button></div>");
-    $("lqSh").onclick=function(){share("🏠 Memleket Sınavı "+lqDay().split("-").reverse().join(".")+"\n"+IL[P.mem].n+" için "+sc+"/100\n"+em+"\nSen de memleketin için yarış! Bilgi Savaşı")};
+    modal("<h3 style='text-align:center'>📝 Quiz complete!</h3><div style='text-align:center;font-size:44px;font-weight:800;color:var(--acc)'>"+sc+"<span style='font-size:18px;color:var(--mut)'>/100</span></div>"+
+      "<p style='text-align:center;font-size:20px;letter-spacing:2px;margin:6px 0'>"+em+"</p><p style='text-align:center'>🏠 "+(DERNEK?"<b>+"+(sc/2)+"</b> savaş puanı "+esc(drN(P.mem))+"'ne yazıldı":"<b>+"+sc+"</b> pts for "+esc(IL[P.mem].n))+"</p>"+
+      "<div class='act'><button class='btn' id='lqSh'>📤 Share</button><button class='btn p' id='lqLig'>🏆 See the table</button></div>");
+    $("lqSh").onclick=function(){share("🏠 County Quiz "+lqDay().split("-").reverse().join(".")+"\n"+IL[P.mem].n+" scored "+sc+"/100\n"+em+"\nPlay for your county too! Knowledge War UK")};
     $("lqLig").onclick=function(){if(DERNEK)drOpen("pano");else renderLig()}}
   show()}
 
@@ -1937,7 +1937,7 @@ function coachEnd(){if(!P.tutDone){P.tutDone=true;saveP()}}
 var CHAMP=null;
 function applyChamp(){CHAMP=P.champ&&P.champ.v2&&P.champ.w===lastWeekKey()&&P.champ.il!=null?P.champ.il:null;var e=$("chC");if(!e)return;
   if(CHAMP==null){e.hidden=true;return}e.hidden=false;var mine=P.mem===CHAMP;
-  e.innerHTML="<span class='ic'>🏆</span><span class='tx'><b>Haftanın şampiyonu: "+esc(IL[CHAMP].n)+"</b><small>"+(mine?"Senin memleketin! Bu hafta haritada 🏆 ile görünüyor":"Geçen haftanın Hometown League birincisi · ort. "+P.champ.v)+"</small></span>";
+  e.innerHTML="<span class='ic'>🏆</span><span class='tx'><b>Champion of the week: "+esc(IL[CHAMP].n)+"</b><small>"+(mine?"Your county! It wears the 🏆 on the map this week":"Last week's Hometown League winner · avg "+P.champ.v)+"</small></span>";
   e.classList.toggle("mine",mine)}
 function champOk(rows,agg){return !!(rows&&rows.length>=5&&agg&&agg.length>=3)}
 async function champSync(){applyChamp();await CLOUD;if(!DB)return;var lw=lastWeekKey();if(P.champ&&P.champ.w===lw&&P.champ.v2)return;
@@ -2131,7 +2131,7 @@ function drWelcome(){modal("<div class='intro'><div class='ie'>🇹🇷</div><h3
 function memCanFix(){if(!DERNEK)return true;return P.mem==null||(!P.memFix&&NOW()-(P.memGrace||P.memAt||0)<864e5)}
 
 /* ---------- ana ekran ---------- */
-function drHome(){try{resRow()}catch(x){}var e=$("ligS"),t=$("drT");if(!DERNEK){try{$("bLig").querySelector(".ic").textContent="🏠"}catch(x){}if(t)t.textContent="Hometown League";if(e)e.innerHTML=P.mem==null?"Pick your county, score points":esc(IL[P.mem].n)+" için puan topla"+(lqDone()?" · sınav ✓":" · 📝 günün sınavı seni bekliyor");e=null;t=null}if(t)t.textContent=P.mem!=null?drN(P.mem):"Derneğim";
+function drHome(){try{resRow()}catch(x){}var e=$("ligS"),t=$("drT");if(!DERNEK){try{$("bLig").querySelector(".ic").textContent="🏠"}catch(x){}if(t)t.textContent="Hometown League";if(e)e.innerHTML=P.mem==null?"Pick your county, score points":esc(IL[P.mem].n)+" · score points"+(lqDone()?" · quiz ✓":" · 📝 today's quiz is waiting");e=null;t=null}if(t)t.textContent=P.mem!=null?drN(P.mem):"Derneğim";
   if(e){if(P.mem==null)e.textContent="Memleketini seç, derneğine katıl";else{var n=wkN(),now=NOW(),k=kurT0(n),tot=spTot(spDay());
     e.innerHTML=(now>=k-LOBBY&&now<kurEnd(n)?"<b style='color:#f87171'>🔴 Kurultay şimdi! Katıl</b>":"Bugün <b style='color:var(--acc)'>"+tot+"/100</b> savaş puanı"+(now<voteEnd(n)?" · 🗳️ savaş oylaması açık":""))}}
   var b=$("bBox");if(b){var c=boxCount();b.hidden=!c;$("boxS").textContent=c+" boxes, open them!"}var hb=$("hBox");if(hb)hb.textContent=boxCount()}
@@ -2159,7 +2159,7 @@ async function tPano(B){var n=wkN(),il=P.mem,rows=await ligW(n),mem=memOf(rows,i
    "<div class='rw'><span>🎮 Bir maç bitir</span><b>"+(s.m?"30/30 ✓":"<button class='btn sm' id='pMac'>Oyna</button>")+"</b></div>"+
    "<div class='rw' style='border:0'><span>🎯 Bir görev tamamla</span><b>"+(s.g?"20/20 ✓":"<button class='btn sm' id='pGor'>Quests</button>")+"</b></div>"+
    (tot&&dsum?"<p class='mut' style='font-size:12px;margin:6px 0 0;text-align:center'>Bugün derneğin topladığı "+dsum+" puanın <b>%"+Math.round(tot/Math.max(dsum,tot)*100)+"</b>'i senden 💪</p>":"")+"</div>"+
-   "<div class='lbl' style='margin-top:12px'>⚔️ Bugün cepheye çıkanlar ("+today.length+")</div><div class='card'>"+(today.length?today.slice(0,15).map(function(r){return "<div class='rw'><span>"+esc(nm(r))+(r._id===UID?" (sen)":"")+(r._id===bk.u?" 👑":"")+"</span><b>"+r.dp+(r.dp>=100?" 🛡️":"")+"</b></div>"}).join(""):"<p class='mut' style='margin:0'>Bugün henüz kimse puan almadı. İlk sen çık!</p>")+"</div>"+
+   "<div class='lbl' style='margin-top:12px'>⚔️ Bugün cepheye çıkanlar ("+today.length+")</div><div class='card'>"+(today.length?today.slice(0,15).map(function(r){return "<div class='rw'><span>"+esc(nm(r))+(r._id===UID?" (you)":"")+(r._id===bk.u?" 👑":"")+"</span><b>"+r.dp+(r.dp>=100?" 🛡️":"")+"</b></div>"}).join(""):"<p class='mut' style='margin:0'>Bugün henüz kimse puan almadı. İlk sen çık!</p>")+"</div>"+
    "<div class='lbl' style='margin-top:12px'>📣 Dernek tepkileri</div><div class='emo' id='pEmo'>"+EMO.map(function(e){return "<button data-e='"+e+"'>"+e+"</button>"}).join("")+"</div><div id='pTep' class='card' style='font-size:14px'><span class='mut'>…</span></div>"+
    "<button class='btn' id='pInv' style='width:100%;margin-top:10px'>📣 Hemşehrini çağır, dernek güçlensin</button>";
   B.innerHTML=h;

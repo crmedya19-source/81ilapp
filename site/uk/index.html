@@ -1463,7 +1463,7 @@ function reportFlow(){var L=G?G.rep:[];if(!L.length)return;
     openMail("Bilgi Savaşı · soru bildirimi",body);G.rep=[];close("mOv");toast("Thanks! We will review the question")}}
 
 /* ---------- Firebase (Play Store sürümü için; Claude içinde kullanılmaz) ---------- */
-var FB_CONFIG={apiKey:"AIzaSyCnjqmj60yHADEXn0OZfnWbE795DpMzJJg",authDomain:"il-1bc13.firebaseapp.com",databaseURL:"https://il-1bc13-default-rtdb.europe-west1.firebasedatabase.app",projectId:"il-1bc13",storageBucket:"il-1bc13.firebasestorage.app",messagingSenderId:"90014705022",appId:"1:90014705022:web:e38f2b691c93e159143f2f"};
+var FB_CONFIG=null;var FB_OLD={apiKey:"AIzaSyCnjqmj60yHADEXn0OZfnWbE795DpMzJJg",authDomain:"il-1bc13.firebaseapp.com",databaseURL:"https://il-1bc13-default-rtdb.europe-west1.firebasedatabase.app",projectId:"il-1bc13",storageBucket:"il-1bc13.firebasestorage.app",messagingSenderId:"90014705022",appId:"1:90014705022:web:e38f2b691c93e159143f2f"};
 var FBV="10.14.1";
 function inClaude(){return !!(window.claude&&window.claude.use)}
 var FBP=null,FBERR="";
@@ -1626,7 +1626,7 @@ $("bOpt").onclick=function(){var c=$("optC");c.hidden=!c.hidden;this.classList.t
 ["sDiff","sLen"].forEach(function(id){$(id).addEventListener("click",function(){setTimeout(optTxt,0)})});
 /* ---------- çevrimiçi: memleket ligi ---------- */
 var DB=null,USR=null,UID=null,CLOUD=null;
-function cloudInit(){return (async function(){try{if(!inClaude()){var F=await fbLoad();if(F){DB=F.fs;UID=F.uid;try{F.rt.ref(".info/serverTimeOffset").once("value",function(x){SOFF=+x.val()||0})}catch(e){}USR={profiles:async function(){return{}}}}return}var r=await Promise.all([window.claude.use("user"),window.claude.use("db")]);USR=r[0];DB=r[1];if(USR)UID=await USR.id()}catch(e){}if(!UID){if(!P.dev){P.dev="d"+Math.random().toString(36).slice(2,12)+Date.now().toString(36);saveP()}UID=P.dev}})()}CLOUD=cloudInit();
+function cloudInit(){return (async function(){try{if(!inClaude()){var F=await fbLoad();if(F){DB=F.fs;UID=F.uid;try{F.rt.ref(".info/serverTimeOffset").once("value",function(x){SOFF=+x.val()||0})}catch(e){}USR={profiles:async function(){return{}}};return}}else{var r=await Promise.all([window.claude.use("user"),window.claude.use("db")]);USR=r[0];DB=r[1];if(USR)UID=await USR.id()}}catch(e){}if(!UID){if(!P.dev){P.dev="d"+Math.random().toString(36).slice(2,12)+Date.now().toString(36);saveP()}UID=P.dev}})()}CLOUD=cloudInit();
 function weekKey(d){d=new Date(d==null?NOW():d);var t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));var day=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-day);var y=t.getUTCFullYear(),w=Math.ceil(((t-Date.UTC(y,0,1))/864e5+1)/7);return y+"-H"+(w<10?"0":"")+w+(DTEST?"r":"s")}
 function lastWeekKey(){var d=new Date(NOW());d.setDate(d.getDate()-7);return weekKey(d)}
 function weekLeft(){var n=new Date(),m=new Date(n);m.setDate(n.getDate()+(8-(n.getDay()||7)));m.setHours(0,0,0,0);var d=Math.max(0,m-n),g=Math.floor(d/864e5),h=Math.floor(d%864e5/36e5);return (g?g+" gün ":"")+h+" h"}

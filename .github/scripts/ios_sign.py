@@ -4,7 +4,7 @@ import os, sys, json, time, base64, subprocess, tempfile, uuid, urllib.request, 
 import jwt  # PyJWT
 
 KID = os.environ["ASC_KEY_ID"]; ISS = os.environ["ASC_ISSUER_ID"]; P8 = open(os.environ["ASC_KEY_PATH"]).read()
-BUNDLE = os.environ["BUNDLE_ID"]; PNAME = "BilgiSavasi AppStore CI"
+BUNDLE = os.environ["BUNDLE_ID"]; PNAME = os.environ.get("PROFILE_NAME_IN","BilgiSavasi AppStore CI")
 API = "https://api.appstoreconnect.apple.com"
 
 def token():

@@ -1,0 +1,125 @@
+name: UK iOS imzalı derleme ve TestFlight
+on:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: macos-26
+    steps:
+      - name: Xcode 26 seç
+        run: |
+          ls /Applications | grep -i xcode || true
+          X=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1)
+          [ -n "$X" ] && sudo xcode-select -s "$X/Contents/Developer"
+          xcodebuild -version
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Gerekli anahtarlar var mı
+        env:
+          K: ${{ secrets.ASC_KEY_ID }}
+          I: ${{ secrets.ASC_ISSUER_ID }}
+          P: ${{ secrets.ASC_KEY_P8 }}
+          T: ${{ vars.APPLE_TEAM_ID }}
+        run: |
+          for v in K I P T; do eval "x=\$$v"; if [ -z "$x" ]; then echo "Eksik: $v (ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8, APPLE_TEAM_ID)"; exit 1; fi; done
+      - name: Dosyaları yerleştir
+        run: |
+          cd uk-app
+          mkdir -p www resources
+          sed -e 's#<html lang="tr">#<html lang="en">#' -e '/name="robots"/d' ../site/uk/index.html > www/index.html
+          cp icon.png resources/icon.png
+          python3 -c "from PIL import Image;im=Image.open('icon.png').convert('RGB');s=Image.new('RGB',(2732,2732),(15,23,42));im=im.resize((1100,1100));s.paste(im,((2732-1100)//2,(2732-1100)//2));s.save('resources/splash.png')" || cp icon.png resources/splash.png
+      - name: Paketleri kur
+        run: |
+          cd uk-app
+          npm install --legacy-peer-deps
+          npm install --legacy-peer-deps @capacitor/ios@^8.0.0
+      - name: iOS projesi
+        run: cd uk-app && npx cap add ios
+      - name: Simgeler
+        run: cd uk-app && npx @capacitor/assets generate --ios --iconBackgroundColor '#0f172a' --splashBackgroundColor '#0f172a' || echo "simge üretilemedi"
+      - name: Senkronize et
+        run: cd uk-app && npx cap sync ios
+      - name: Info.plist
+        env:
+          IOS_ADMOB_ID: ${{ vars.UK_IOS_ADMOB_APP_ID || 'ca-app-pub-6585740970632503~3014843709' }}
+        run: |
+          P=uk-app/ios/App/App/Info.plist
+          /usr/libexec/PlistBuddy -c "Add :GADApplicationIdentifier string $IOS_ADMOB_ID" $P || true
+          /usr/libexec/PlistBuddy -c "Add :NSUserTrackingUsageDescription string This lets us show you ads that are more relevant. You can decline and the game works the same." $P || true
+          /usr/libexec/PlistBuddy -c "Add :SKAdNetworkItems array" $P || true
+          /usr/libexec/PlistBuddy -c "Add :SKAdNetworkItems:0 dict" $P || true
+          /usr/libexec/PlistBuddy -c "Add :SKAdNetworkItems:0:SKAdNetworkIdentifier string cstr6suwn9.skadnetwork" $P || true
+          /usr/libexec/PlistBuddy -c "Add :ITSAppUsesNonExemptEncryption bool false" $P || true
+      - name: API anahtarını yaz
+        env:
+          P8: ${{ secrets.ASC_KEY_P8 }}
+          KID: ${{ secrets.ASC_KEY_ID }}
+        run: |
+          mkdir -p ~/private_keys
+          printf '%s' "$P8" > ~/private_keys/AuthKey_$KID.p8
+      - name: İmza sertifikası ve profili üret (API anahtarı ile)
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_PATH: /Users/runner/private_keys/AuthKey_${{ secrets.ASC_KEY_ID }}.p8
+          BUNDLE_ID: com.il81.uk
+          PROFILE_NAME_IN: KnowledgeWarUK AppStore CI
+        run: |
+          set -e
+          pip3 install --break-system-packages pyjwt cryptography 2>&1 | tail -2 || pip3 install pyjwt cryptography 2>&1 | tail -2
+          python3 .github/scripts/ios_sign.py
+      - name: Arşivle
+        env:
+          TEAM: ${{ vars.APPLE_TEAM_ID }}
+          RUN: ${{ github.run_number }}
+        run: |
+          set -eo pipefail
+          python3 - <<'PY'
+          import re,os
+          p='uk-app/ios/App/App.xcodeproj/project.pbxproj'
+          s=open(p).read()
+          add=('CODE_SIGN_STYLE = Manual; DEVELOPMENT_TEAM = %s; CODE_SIGN_IDENTITY = "Apple Distribution"; '
+               'PROVISIONING_PROFILE_SPECIFIER = "%s"; '
+               'CURRENT_PROJECT_VERSION = %s; MARKETING_VERSION = 1.0.%s; ') % (os.environ['TEAM'],os.environ['PROFILE_NAME'],os.environ['RUN'],os.environ['RUN'])
+          n=0
+          def f(m):
+              global n
+              blk=m.group(0)
+              if 'PRODUCT_BUNDLE_IDENTIFIER = com.il81.uk' in blk or 'PRODUCT_BUNDLE_IDENTIFIER = "com.il81.uk' in blk:
+                  n+=1
+                  blk=re.sub(r'(CODE_SIGN_STYLE|DEVELOPMENT_TEAM|CODE_SIGN_IDENTITY|PROVISIONING_PROFILE_SPECIFIER|CODE_SIGN_ENTITLEMENTS|CURRENT_PROJECT_VERSION|MARKETING_VERSION)\s*=\s*[^;]*;','',blk)
+                  blk=blk.replace('buildSettings = {','buildSettings = { '+add,1)
+              return blk
+          s=re.sub(r'buildSettings = \{.*?\n\t\t\t\};',f,s,flags=re.S)
+          open(p,'w').write(s); print('patched blocks',n)
+          assert n>0
+          PY
+          cd uk-app/ios/App
+          xcodebuild -project App.xcodeproj -scheme App -configuration Release -destination 'generic/platform=iOS' \
+            -archivePath $RUNNER_TEMP/App.xcarchive archive 2>&1 | tail -60
+      - name: IPA üret ve TestFlight'a yükle
+        env:
+          TEAM: ${{ vars.APPLE_TEAM_ID }}
+          KID: ${{ secrets.ASC_KEY_ID }}
+          ISS: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          set -eo pipefail
+          cat > $RUNNER_TEMP/export.plist <<EOF
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+          <key>method</key><string>app-store-connect</string>
+          <key>teamID</key><string>$TEAM</string>
+          <key>destination</key><string>upload</string>
+          <key>signingStyle</key><string>manual</string>
+          <key>signingCertificate</key><string>Apple Distribution</string>
+          <key>provisioningProfiles</key><dict><key>com.il81.uk</key><string>$PROFILE_NAME</string></dict>
+          </dict></plist>
+          EOF
+          xcodebuild -exportArchive -archivePath $RUNNER_TEMP/App.xcarchive -exportPath $RUNNER_TEMP/out -exportOptionsPlist $RUNNER_TEMP/export.plist \
+            -authenticationKeyPath ~/private_keys/AuthKey_$KID.p8 -authenticationKeyID $KID -authenticationKeyIssuerID $ISS 2>&1 | tail -40
+      - name: Anahtarı temizle
+        if: always()
+        run: rm -rf ~/private_keys

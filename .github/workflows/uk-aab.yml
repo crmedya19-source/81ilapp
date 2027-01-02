@@ -31,7 +31,7 @@ jobs:
         run: cd uk-app && npx cap add android
       - name: AdMob kimliğini ekle
         env:
-          ADMOB_ID: ${{ vars.UK_ADMOB_APP_ID || 'ca-app-pub-3940256099942544~3347511713' }}
+          ADMOB_ID: ${{ vars.UK_ADMOB_APP_ID || 'ca-app-pub-6585740970632503~1150475572' }}
         run: |
           M=uk-app/android/app/src/main/AndroidManifest.xml
           sed -i "s#</application>#    <meta-data android:name=\"com.google.android.gms.ads.APPLICATION_ID\" android:value=\"$ADMOB_ID\"/>\n    </application>#" $M

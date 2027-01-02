@@ -1188,10 +1188,12 @@ var gameCnt=0;
 /* ---------- reklamlar: sadece ödüllü + geçiş videosu, banner yok ---------- */
 // APK'da Google AdMob (@capacitor-community/admob). Bilgi Savaşı AdMob birimleri.
 // ADTEST: telefona kurulan deneme APK'sında true (derleme ayarlar) → Google test reklamları; Play sürümünde gerçek reklamlar
-var ADTEST=true; /* UK: Google test ads until real UK AdMob IDs are added; then set false and fill the UK_* ids below */
-var AD=ADTEST?{ban:"ca-app-pub-3940256099942544/9214589741",rew:"ca-app-pub-3940256099942544/5224354917",int:"ca-app-pub-3940256099942544/1033173712",
-  plg:null,ready:false,lastInt:0,lastRew:0,sinceInt:0,busy:false}:{ban:"UK_BANNER_ID",rew:"UK_REWARDED_ID",int:"UK_INTERSTITIAL_ID",plg:null,ready:false,lastInt:0,lastRew:0,sinceInt:0,busy:false};
-(async function(){if(!NAT){setTimeout(function(){if($("home").classList.contains("on"))banOn()},400);return}try{var A=window.Capacitor.Plugins.AdMob;if(!A)return;AD.plg=A;await A.initialize({});try{var ci=await A.requestConsentInfo();if(ci&&ci.isConsentFormAvailable&&ci.status==="REQUIRED")await A.showConsentForm()}catch(e){}AD.ready=true;adPrep("rew");adPrep("int");
+var ADTEST=false;
+var UKIOS=!!(window.Capacitor&&window.Capacitor.getPlatform&&window.Capacitor.getPlatform()==="ios");
+var AD=ADTEST?{ban:"ca-app-pub-3940256099942544/"+(UKIOS?"2934735716":"6300978111"),rew:"ca-app-pub-3940256099942544/"+(UKIOS?"1712485313":"5224354917"),int:"ca-app-pub-3940256099942544/"+(UKIOS?"4411468910":"1033173712"),
+  plg:null,ready:false,lastInt:0,lastRew:0,sinceInt:0,busy:false}:(UKIOS?{ban:"ca-app-pub-6585740970632503/2271985558",rew:"ca-app-pub-6585740970632503/7904208308",int:"ca-app-pub-6585740970632503/4156534981",plg:null,ready:false,lastInt:0,lastRew:0,sinceInt:0,busy:false}
+  :{ban:"ca-app-pub-6585740970632503/4463656743",rew:"ca-app-pub-6585740970632503/8701662539",int:"ca-app-pub-6585740970632503/3640907542",plg:null,ready:false,lastInt:0,lastRew:0,sinceInt:0,busy:false});
+(async function(){if(!NAT){setTimeout(function(){if($("home").classList.contains("on"))banOn()},400);return}try{var A=window.Capacitor.Plugins.AdMob;if(!A)return;AD.plg=A;if(UKIOS&&A.requestTrackingAuthorization)try{await A.requestTrackingAuthorization()}catch(e){}await A.initialize({});try{var ci=await A.requestConsentInfo();if(ci&&ci.isConsentFormAvailable&&ci.status==="REQUIRED")await A.showConsentForm()}catch(e){}AD.ready=true;adPrep("rew");adPrep("int");
   try{A.addListener("bannerAdSizeChanged",function(i){var h=+(i&&i.height)||0;if(h>140)h=Math.round(h/(window.devicePixelRatio||1));adH(AD.banOn?h:0)});A.addListener("bannerAdFailedToLoad",function(){adH(0)})}catch(e){}
   if($("home").classList.contains("on"))banOn()}catch(e){}})();
 function adH(h){document.documentElement.style.setProperty("--adh",(h?h+6:0)+"px")}

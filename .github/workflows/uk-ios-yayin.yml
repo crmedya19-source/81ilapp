@@ -66,6 +66,7 @@ jobs:
           ASC_KEY_PATH: /Users/runner/private_keys/AuthKey_${{ secrets.ASC_KEY_ID }}.p8
           BUNDLE_ID: com.il81.uk
           PROFILE_NAME_IN: KnowledgeWarUK AppStore CI
+          BUNDLE_NAME: Knowledge War UK
         run: |
           set -e
           pip3 install --break-system-packages pyjwt cryptography 2>&1 | tail -2 || pip3 install pyjwt cryptography 2>&1 | tail -2

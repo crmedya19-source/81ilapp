@@ -24,8 +24,13 @@ def sh(*a, **k): return subprocess.run(a, check=True, **k)
 # 1) bundle id
 b = call("GET", "/v1/bundleIds?filter[identifier]=" + BUNDLE + "&limit=10")["data"]
 b = [x for x in b if x["attributes"]["identifier"] == BUNDLE]
-if not b: sys.exit("Bundle ID bulunamadı: " + BUNDLE)
-bundle_id = b[0]["id"]; print("bundle", bundle_id)
+if not b:
+    print("Bundle ID yok, oluşturuluyor:", BUNDLE)
+    nb = call("POST", "/v1/bundleIds", {"data": {"type": "bundleIds", "attributes": {"identifier": BUNDLE, "name": os.environ.get("BUNDLE_NAME", BUNDLE), "platform": "IOS"}}})["data"]
+    bundle_id = nb["id"]
+else:
+    bundle_id = b[0]["id"]
+print("bundle", bundle_id)
 
 # 2) eski dağıtım sertifikalarını ve aynı adlı profilleri temizle (bu hesapta sadece bu akış kullanıyor)
 for c in call("GET", "/v1/certificates?filter[certificateType]=IOS_DISTRIBUTION&limit=50")["data"]:

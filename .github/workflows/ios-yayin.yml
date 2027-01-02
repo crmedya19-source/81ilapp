@@ -52,7 +52,7 @@ jobs:
         run: npx cap sync ios
       - name: Info.plist ve yetkiler
         env:
-          IOS_ADMOB_ID: ${{ vars.IOS_ADMOB_APP_ID || 'ca-app-pub-3940256099942544~1458002511' }}
+          IOS_ADMOB_ID: ${{ vars.IOS_ADMOB_APP_ID || 'ca-app-pub-6585740970632503~1042664363' }}
         run: |
           P=ios/App/App/Info.plist
           /usr/libexec/PlistBuddy -c "Add :GADApplicationIdentifier string $IOS_ADMOB_ID" $P || true
